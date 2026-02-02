@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Community Leaderboard - EcoWaste</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/leaderboard.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+  </head>
+  <body>
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+      <div class="container nav-container">
+        <div class="logo">
+          <i class="fas fa-recycle"></i>
+          <span>EcoWaste</span>
+        </div>
+        <ul class="nav-links" id="navLinks">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="bin-finder.html">Find Bins</a></li>
+          <li><a href="scan.html">Scan Waste</a></li>
+          <li><a href="profile.html">My Profile</a></li>
+          <li><a href="leaderboard.html" class="active">Leaderboard</a></li>
+          <li><a href="admin.html">Admin</a></li>
+        </ul>
+        <div class="nav-actions">
+          <button
+            class="theme-toggle"
+            id="themeToggle"
+            aria-label="Toggle dark mode"
+          >
+            <i class="fas fa-moon"></i>
+          </button>
+          <button
+            class="btn-profile"
+            onclick="location.href = 'profile.html'"
+            aria-label="Open profile"
+          >
+            <i class="fas fa-user"></i>
+            <span id="userName">Guest</span>
+          </button>
+          <button
+            class="btn-hamburger"
+            id="hamburger"
+            aria-label="Toggle navigation"
+          >
+            <i class="fas fa-bars"></i>
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="leaderboard-container">
+      <!-- Header -->
+      <section class="leaderboard-header">
+        <h1>Community Leaderboard</h1>
+        <p>Join our global recycling champions and compete for top positions</p>
+      </section>
+
+      <!-- Tabs -->
+      <div class="leaderboard-tabs">
+        <button class="tab-btn active" data-tab="global">
+          <i class="fas fa-globe"></i> Global Rankings
+        </button>
+        <button class="tab-btn" data-tab="monthly">
+          <i class="fas fa-calendar-alt"></i> Monthly Challenge
+        </button>
+        <button class="tab-btn" data-tab="challenges">
+          <i class="fas fa-flag"></i> Community Challenges
+        </button>
+      </div>
+
+      <!-- Tab Content -->
+      <div class="tab-content">
+        <!-- Global Rankings -->
+        <div class="tab-pane active" id="global-tab">
+          <div class="leaderboard-stats">
+            <div class="stat-card">
+              <i class="fas fa-medal"></i>
+              <div>
+                <div class="stat-value">1,247</div>
+                <div class="stat-label">Active Users</div>
+              </div>
+            </div>
+            <div class="stat-card">
+              <i class="fas fa-trash"></i>
+              <div>
+                <div class="stat-value">45.2K</div>
+                <div class="stat-label">Total Items</div>
+              </div>
+            </div>
+            <div class="stat-card">
+              <i class="fas fa-leaf"></i>
+              <div>
+                <div class="stat-value">127.8T</div>
+                <div class="stat-label">CO₂ Saved</div>
+              </div>
+            </div>
+            <div class="stat-card">
+              <i class="fas fa-coins"></i>
+              <div>
+                <div class="stat-value">524K</div>
+                <div class="stat-label">Points Earned</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="leaderboard-table-wrapper">
+            <table class="leaderboard-table">
+              <thead>
+                <tr>
+                  <th>Rank</th>
+                  <th>User</th>
+                  <th>Items Recycled</th>
+                  <th>Points</th>
+                  <th>CO₂ Saved (kg)</th>
+                  <th>Streak</th>
+                </tr>
+              </thead>
+              <tbody id="globalLeaderboard">
+                <!-- Leaderboard rows will be generated here -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Monthly Challenge -->
+        <div class="tab-pane" id="monthly-tab">
+          <div class="monthly-header">
+            <h2>February 2026 Challenge</h2>
+            <p>Current Month: 28 days remaining</p>
+          </div>
+
+          <div class="monthly-stats">
+            <div class="challenge-card">
+              <h3>
+                Theme: <span class="highlight">Phone & Laptop Month</span>
+              </h3>
+              <p>Recycle electronic devices and earn 2x points!</p>
+              <div class="progress-bar">
+                <div class="progress" style="width: 65%"></div>
+              </div>
+              <span class="progress-text">21,458 / 25,000 items target</span>
+            </div>
+          </div>
+
+          <div class="leaderboard-table-wrapper">
+            <table class="leaderboard-table">
+              <thead>
+                <tr>
+                  <th>Rank</th>
+                  <th>User</th>
+                  <th>This Month</th>
+                  <th>Points</th>
+                  <th>Bonus (2x)</th>
+                </tr>
+              </thead>
+              <tbody id="monthlyLeaderboard">
+                <!-- Monthly leaderboard rows will be generated here -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Community Challenges -->
+        <div class="tab-pane" id="challenges-tab">
+          <div class="challenges-grid" id="challengesContainer">
+            <!-- Challenge cards will be generated here -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Your Rank Section -->
+      <section class="your-rank-section">
+        <h2>Your Rank</h2>
+        <div class="rank-card highlighted">
+          <div class="rank-position">
+            <span class="rank-number">#42</span>
+            <span class="rank-label">Global</span>
+          </div>
+          <div class="rank-stats">
+            <div class="rank-stat">
+              <i class="fas fa-recycle"></i>
+              <span id="userItems">256</span> items
+            </div>
+            <div class="rank-stat">
+              <i class="fas fa-coins"></i>
+              <span id="userPoints">12,450</span> points
+            </div>
+            <div class="rank-stat">
+              <i class="fas fa-fire"></i>
+              <span id="userStreak">8</span> day streak
+            </div>
+          </div>
+          <button
+            class="btn btn-primary"
+            onclick="location.href = 'profile.html'"
+          >
+            <i class="fas fa-arrow-right"></i> View Full Profile
+          </button>
+        </div>
+      </section>
+    </div>
+
+    <script src="js/api-integration.js"></script>
+    <script src="js/data.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/i18n.js"></script>
+    <script src="js/voice-assistant.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/leaderboard.js"></script>
+  </body>
+</html>

@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Profile - EcoWaste</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/profile.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+  </head>
+  <body>
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+      <div class="container nav-container">
+        <div class="logo">
+          <i class="fas fa-recycle"></i>
+          <span>EcoWaste</span>
+        </div>
+        <ul class="nav-links" id="navLinks">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="bin-finder.html">Find Bins</a></li>
+          <li><a href="scan.html">Scan Waste</a></li>
+          <li><a href="profile.html" class="active">My Profile</a></li>
+          <li><a href="admin.html">Admin</a></li>
+        </ul>
+        <div class="nav-actions">
+          <button
+            class="theme-toggle"
+            id="themeToggle"
+            aria-label="Toggle dark mode"
+          >
+            <i class="fas fa-moon"></i>
+          </button>
+          <button
+            class="btn-profile"
+            onclick="location.href = 'profile.html'"
+            aria-label="Open profile"
+          >
+            <i class="fas fa-user"></i>
+            <span id="userName">Guest</span>
+          </button>
+          <button
+            class="btn-hamburger"
+            id="hamburger"
+            aria-label="Toggle navigation"
+          >
+            <i class="fas fa-bars"></i>
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Profile Container -->
+    <div class="profile-container">
+      <div class="container">
+        <!-- Profile Header -->
+        <div class="profile-header">
+          <div class="profile-avatar">
+            <i class="fas fa-user"></i>
+          </div>
+          <div class="profile-info">
+            <h1 id="profileName">Guest User</h1>
+            <p id="profileEmail">guest@example.com</p>
+            <p class="profile-joined">
+              Member since <span id="joinedDate">-</span>
+            </p>
+          </div>
+          <button class="btn btn-outline" onclick="logout()">
+            <i class="fas fa-sign-out-alt"></i>
+            Logout
+          </button>
+        </div>
+
+        <!-- Stats Overview -->
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div
+              class="stat-icon"
+              style="
+                background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+              "
+            >
+              <i class="fas fa-coins"></i>
+            </div>
+            <div class="stat-content">
+              <div class="stat-value" id="totalPoints">0</div>
+              <div class="stat-label">Total Points</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div
+              class="stat-icon"
+              style="
+                background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+              "
+            >
+              <i class="fas fa-recycle"></i>
+            </div>
+            <div class="stat-content">
+              <div class="stat-value" id="totalItems">0</div>
+              <div class="stat-label">Items Recycled</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div
+              class="stat-icon"
+              style="
+                background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+              "
+            >
+              <i class="fas fa-leaf"></i>
+            </div>
+            <div class="stat-content">
+              <div class="stat-value" id="totalCO2">0</div>
+              <div class="stat-label">kg CO₂ Saved</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div
+              class="stat-icon"
+              style="
+                background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%);
+              "
+            >
+              <i class="fas fa-trophy"></i>
+            </div>
+            <div class="stat-content">
+              <div class="stat-value" id="totalAchievements">0</div>
+              <div class="stat-label">Achievements</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab Navigation -->
+        <div class="profile-tabs">
+          <button class="profile-tab active" data-tab="history">
+            <i class="fas fa-history"></i>
+            Recycling History
+          </button>
+          <button class="profile-tab" data-tab="achievements">
+            <i class="fas fa-trophy"></i>
+            Achievements
+          </button>
+          <button class="profile-tab" data-tab="rewards">
+            <i class="fas fa-gift"></i>
+            Rewards
+          </button>
+          <button class="profile-tab" data-tab="impact">
+            <i class="fas fa-chart-line"></i>
+            Impact
+          </button>
+        </div>
+
+        <!-- Tab Content -->
+        <div class="profile-content">
+          <!-- Recycling History -->
+          <div class="tab-panel active" id="historyPanel">
+            <h2><i class="fas fa-history"></i> Recycling History</h2>
+            <div id="historyList" class="history-list">
+              <!-- History items will be loaded here -->
+            </div>
+          </div>
+
+          <!-- Achievements -->
+          <div class="tab-panel" id="achievementsPanel">
+            <h2><i class="fas fa-trophy"></i> Achievements</h2>
+            <div id="achievementsList" class="achievements-grid">
+              <!-- Achievements will be loaded here -->
+            </div>
+          </div>
+
+          <!-- Rewards -->
+          <div class="tab-panel" id="rewardsPanel">
+            <h2><i class="fas fa-gift"></i> Available Rewards</h2>
+            <p class="section-subtitle">
+              Redeem your points for exciting rewards
+            </p>
+            <div id="rewardsList" class="rewards-grid">
+              <!-- Rewards will be loaded here -->
+            </div>
+          </div>
+
+          <!-- Impact -->
+          <div class="tab-panel" id="impactPanel">
+            <h2><i class="fas fa-chart-line"></i> Your Environmental Impact</h2>
+            <div class="impact-summary">
+              <div class="impact-card">
+                <i class="fas fa-smog"></i>
+                <h3>CO₂ Emissions Prevented</h3>
+                <div class="impact-value" id="impactCO2">0 kg</div>
+                <p>
+                  Equivalent to driving <span id="drivingMiles">0</span> km in a
+                  car
+                </p>
+              </div>
+              <div class="impact-card">
+                <i class="fas fa-water"></i>
+                <h3>Water Saved</h3>
+                <div class="impact-value" id="impactWater">0 L</div>
+                <p>Enough to fill <span id="bottles">0</span> water bottles</p>
+              </div>
+              <div class="impact-card">
+                <i class="fas fa-bolt"></i>
+                <h3>Energy Conserved</h3>
+                <div class="impact-value" id="impactEnergy">0 kWh</div>
+                <p>Powers a home for <span id="hours">0</span> hours</p>
+              </div>
+              <div class="impact-card">
+                <i class="fas fa-tree"></i>
+                <h3>Trees Saved</h3>
+                <div class="impact-value" id="impactTrees">0</div>
+                <p>Trees that would be needed to offset emissions</p>
+              </div>
+            </div>
+
+            <div class="impact-chart">
+              <h3>Recycling Timeline</h3>
+              <canvas id="recyclingChart" width="800" height="300"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="js/api-integration.js"></script>
+    <script src="js/data.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/i18n.js"></script>
+    <script src="js/voice-assistant.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/profile.js"></script>
+  </body>
+</html>

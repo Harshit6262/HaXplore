@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Find E-Waste Bins - EcoWaste</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/bin-finder.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    />
+  </head>
+  <body>
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+      <div class="container nav-container">
+        <div class="logo">
+          <i class="fas fa-recycle"></i>
+          <span>EcoWaste</span>
+        </div>
+        <ul class="nav-links" id="navLinks">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="bin-finder.html" class="active">Find Bins</a></li>
+          <li><a href="scan.html">Scan Waste</a></li>
+          <li><a href="profile.html">My Profile</a></li>
+          <li><a href="admin.html">Admin</a></li>
+        </ul>
+        <div class="nav-actions">
+          <button
+            class="theme-toggle"
+            id="themeToggle"
+            aria-label="Toggle dark mode"
+          >
+            <i class="fas fa-moon"></i>
+          </button>
+          <button
+            class="btn-profile"
+            onclick="location.href = 'profile.html'"
+            aria-label="Open profile"
+          >
+            <i class="fas fa-user"></i>
+            <span id="userName">Guest</span>
+          </button>
+          <button
+            class="btn-hamburger"
+            id="hamburger"
+            aria-label="Toggle navigation"
+          >
+            <i class="fas fa-bars"></i>
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="bin-finder-container">
+      <!-- Sidebar -->
+      <aside class="bin-finder-sidebar">
+        <div class="sidebar-header">
+          <h2><i class="fas fa-search-location"></i> Find Bins</h2>
+          <p>Select waste type and find nearest bins</p>
+        </div>
+
+        <!-- Waste Type Selection -->
+        <div class="waste-type-selector">
+          <h3>What are you recycling?</h3>
+          <div class="waste-types">
+            <button class="waste-type-btn active" data-type="all">
+              <i class="fas fa-recycle"></i>
+              <span>All Items</span>
+            </button>
+            <button class="waste-type-btn" data-type="phone">
+              <i class="fas fa-mobile-alt"></i>
+              <span>Phones</span>
+            </button>
+            <button class="waste-type-btn" data-type="laptop">
+              <i class="fas fa-laptop"></i>
+              <span>Laptops</span>
+            </button>
+            <button class="waste-type-btn" data-type="battery">
+              <i class="fas fa-battery-full"></i>
+              <span>Batteries</span>
+            </button>
+            <button class="waste-type-btn" data-type="charger">
+              <i class="fas fa-plug"></i>
+              <span>Chargers</span>
+            </button>
+            <button class="waste-type-btn" data-type="cable">
+              <i class="fas fa-ethernet"></i>
+              <span>Cables</span>
+            </button>
+            <button class="waste-type-btn" data-type="earphone">
+              <i class="fas fa-headphones"></i>
+              <span>Earphones</span>
+            </button>
+            <button class="waste-type-btn" data-type="peripheral">
+              <i class="fas fa-keyboard"></i>
+              <span>Peripherals</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Filters -->
+        <div class="filters">
+          <h3>Filters</h3>
+          <div class="filter-group">
+            <label class="checkbox-label">
+              <input type="checkbox" id="filterOpen" checked />
+              <span>Open bins only</span>
+            </label>
+            <label class="checkbox-label">
+              <input type="checkbox" id="filterNotFull" checked />
+              <span>Not full</span>
+            </label>
+            <label class="checkbox-label">
+              <input type="checkbox" id="filterNearby" />
+              <span>Within 5 km</span>
+            </label>
+          </div>
+          <div class="filter-group">
+            <label>Sort by</label>
+            <select id="sortBy">
+              <option value="distance">Nearest first</option>
+              <option value="availability">Most available</option>
+              <option value="rating">Highest rated</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Bin List -->
+        <div class="bin-list">
+          <h3>Nearby Bins <span id="binCount">(0)</span></h3>
+          <div id="binListContainer" class="bin-list-items">
+            <!-- Bins will be loaded here -->
+          </div>
+        </div>
+      </aside>
+
+      <!-- Map View -->
+      <main class="bin-finder-main">
+        <div class="map-controls">
+          <button class="btn btn-secondary" id="useMyLocation">
+            <i class="fas fa-crosshairs"></i>
+            Use My Location
+          </button>
+          <div class="view-toggle">
+            <button class="toggle-btn active" data-view="map">
+              <i class="fas fa-map"></i> Map
+            </button>
+            <button class="toggle-btn" data-view="list">
+              <i class="fas fa-list"></i> List
+            </button>
+          </div>
+        </div>
+
+        <div id="map" class="map-container"></div>
+
+        <!-- Loading State -->
+        <div id="mapLoading" class="map-loading hidden">
+          <i class="fas fa-circle-notch fa-spin"></i>
+          <p>Loading bins...</p>
+        </div>
+      </main>
+    </div>
+
+    <!-- Bin Details Modal -->
+    <div class="modal" id="binDetailsModal">
+      <div class="modal-content modal-large">
+        <button class="modal-close" onclick="closeBinModal()">
+          <i class="fas fa-times"></i>
+        </button>
+        <div id="binDetailsContent">
+          <!-- Bin details will be loaded here -->
+        </div>
+      </div>
+    </div>
+
+    <!-- Navigation Modal -->
+    <div class="modal" id="navigationModal">
+      <div class="modal-content modal-large">
+        <button class="modal-close" onclick="closeNavigationModal()">
+          <i class="fas fa-times"></i>
+        </button>
+        <div id="navigationContent" class="navigation-container">
+          <!-- Navigation steps will be loaded here -->
+        </div>
+      </div>
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="js/api-integration.js"></script>
+    <script src="js/data.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/i18n.js"></script>
+    <script src="js/voice-assistant.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/bin-finder.js"></script>
+  </body>
+</html>

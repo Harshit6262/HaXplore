@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Community & Social - Smart E-Waste Bin System</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <style>
+      .community-container {
+        display: grid;
+        grid-template-columns: 2fr 1fr;
+        gap: 2rem;
+        margin-bottom: 3rem;
+      }
+
+      .user-card {
+        background: var(--card-bg);
+        padding: 1.5rem;
+        border-radius: 12px;
+        display: flex;
+        gap: 1.5rem;
+        align-items: center;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        border-left: 4px solid var(--primary-color);
+      }
+
+      .user-card:hover {
+        transform: translateX(5px);
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+      }
+
+      .user-avatar {
+        font-size: 3rem;
+        min-width: 60px;
+        text-align: center;
+      }
+
+      .user-info {
+        flex: 1;
+      }
+
+      .user-name {
+        font-weight: bold;
+        margin-bottom: 0.5rem;
+      }
+
+      .user-stats {
+        display: flex;
+        gap: 1.5rem;
+        font-size: 0.9rem;
+        color: var(--text-secondary);
+      }
+
+      .follow-btn {
+        padding: 0.5rem 1rem;
+        background: var(--primary-color);
+        color: white;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+      }
+
+      .follow-btn:hover {
+        transform: scale(1.05);
+      }
+
+      .follow-btn.following {
+        background: var(--text-secondary);
+      }
+
+      .tabs {
+        display: flex;
+        gap: 1rem;
+        margin-bottom: 2rem;
+        border-bottom: 2px solid var(--border-color);
+      }
+
+      .tab-btn {
+        padding: 1rem;
+        background: none;
+        border: none;
+        cursor: pointer;
+        font-size: 1rem;
+        font-weight: 500;
+        color: var(--text-secondary);
+        transition: all 0.3s ease;
+        border-bottom: 3px solid transparent;
+        margin-bottom: -2px;
+      }
+
+      .tab-btn.active {
+        color: var(--primary-color);
+        border-bottom-color: var(--primary-color);
+      }
+
+      .tab-content {
+        display: none;
+      }
+
+      .tab-content.active {
+        display: block;
+      }
+
+      @media (max-width: 768px) {
+        .community-container {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Navigation -->
+    <nav class="navbar">
+      <div class="container nav-container">
+        <div class="logo">
+          <i class="fas fa-recycle"></i>
+          <span>EcoWaste</span>
+        </div>
+        <ul class="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="community.html" class="active">Community</a></li>
+          <li><a href="analytics.html">Analytics</a></li>
+        </ul>
+        <div class="nav-actions">
+          <button class="theme-toggle" id="themeToggle">
+            <i class="fas fa-moon"></i>
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container" style="padding: 2rem 0">
+      <h1 style="margin-bottom: 1rem">👥 Community & Social</h1>
+
+      <!-- Tabs -->
+      <div class="tabs">
+        <button class="tab-btn active" onclick="switchTab(event, 'users')">
+          👤 Users
+        </button>
+        <button class="tab-btn" onclick="switchTab(event, 'following')">
+          ⭐ Following
+        </button>
+        <button class="tab-btn" onclick="switchTab(event, 'recommendations')">
+          💡 Recommended
+        </button>
+      </div>
+
+      <!-- All Users Tab -->
+      <div id="users" class="tab-content active">
+        <div style="display: grid; gap: 1rem">
+          <div id="usersList"></div>
+        </div>
+      </div>
+
+      <!-- Following Tab -->
+      <div id="following" class="tab-content">
+        <div style="display: grid; gap: 1rem">
+          <div id="followingList"></div>
+        </div>
+      </div>
+
+      <!-- Recommendations Tab -->
+      <div id="recommendations" class="tab-content">
+        <div style="display: grid; gap: 1rem">
+          <div id="recommendedList"></div>
+        </div>
+      </div>
+
+      <!-- Current User Profile -->
+      <div
+        style="
+          margin-top: 3rem;
+          background: var(--card-bg);
+          padding: 2rem;
+          border-radius: 12px;
+        "
+      >
+        <h2>📱 Your Profile</h2>
+        <div
+          style="
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+            margin-top: 2rem;
+          "
+        >
+          <div style="text-align: center">
+            <div
+              style="font-size: 2rem; margin-bottom: 0.5rem"
+              id="currentUserAvatar"
+            ></div>
+            <div id="currentUsername" style="font-weight: bold"></div>
+          </div>
+          <div style="text-align: center">
+            <div
+              style="font-size: 1.5rem; color: var(--primary-color)"
+              id="currentFollowers"
+            >
+              0
+            </div>
+            <div style="color: var(--text-secondary)">Followers</div>
+          </div>
+          <div style="text-align: center">
+            <div
+              style="font-size: 1.5rem; color: var(--primary-color)"
+              id="currentFollowing"
+            >
+              0
+            </div>
+            <div style="color: var(--text-secondary)">Following</div>
+          </div>
+          <div style="text-align: center">
+            <div
+              style="font-size: 1.5rem; color: var(--primary-color)"
+              id="currentItems"
+            >
+              0
+            </div>
+            <div style="color: var(--text-secondary)">Items Recycled</div>
+          </div>
+          <div style="text-align: center">
+            <div
+              style="font-size: 1.5rem; color: var(--primary-color)"
+              id="currentStreak"
+            >
+              0
+            </div>
+            <div style="color: var(--text-secondary)">Day Streak</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/social-system.js"></script>
+    <script src="js/i18n.js"></script>
+    <script>
+      function renderUsers() {
+        const users = socialSystem.getOtherUsers();
+        const list = document.getElementById("usersList");
+
+        list.innerHTML = users
+          .map(
+            (user) => `
+                <div class="user-card">
+                    <div class="user-avatar">${user.avatar}</div>
+                    <div class="user-info">
+                        <div class="user-name">${user.name}</div>
+                        <div class="user-stats">
+                            <span>♻️ ${user.itemsRecycled} items</span>
+                            <span>🌍 ${user.co2Saved}T CO₂</span>
+                            <span>👥 ${user.followers} followers</span>
+                        </div>
+                    </div>
+                    <button class="follow-btn ${user.isFollowing ? "following" : ""}" 
+                            onclick="toggleFollow('${user.id}', this)">
+                        ${user.isFollowing ? "✓ Following" : "+ Follow"}
+                    </button>
+                </div>
+            `,
+          )
+          .join("");
+      }
+
+      function renderFollowing() {
+        const following = socialSystem.getFollowing();
+        const list = document.getElementById("followingList");
+
+        if (following.length === 0) {
+          list.innerHTML =
+            '<p style="text-align: center; color: var(--text-secondary);">You\'re not following anyone yet</p>';
+          return;
+        }
+
+        list.innerHTML = following
+          .map(
+            (user) => `
+                <div class="user-card">
+                    <div class="user-avatar">${user.avatar}</div>
+                    <div class="user-info">
+                        <div class="user-name">${user.name}</div>
+                        <div class="user-stats">
+                            <span>♻️ ${user.itemsRecycled} items</span>
+                            <span>🌍 ${user.co2Saved}T CO₂</span>
+                        </div>
+                    </div>
+                    <button class="follow-btn following" onclick="toggleFollow('${user.id}', this)">
+                        ✓ Following
+                    </button>
+                </div>
+            `,
+          )
+          .join("");
+      }
+
+      function renderRecommended() {
+        const recommended = socialSystem.getRecommendedUsers();
+        const list = document.getElementById("recommendedList");
+
+        if (recommended.length === 0) {
+          list.innerHTML =
+            '<p style="text-align: center; color: var(--text-secondary);">No recommendations at this time</p>';
+          return;
+        }
+
+        list.innerHTML = recommended
+          .map(
+            (user) => `
+                <div class="user-card">
+                    <div class="user-avatar">${user.avatar}</div>
+                    <div class="user-info">
+                        <div class="user-name">${user.name}</div>
+                        <div style="color: var(--text-secondary); font-size: 0.9rem; margin-top: 0.3rem;">
+                            Recommended based on interests
+                        </div>
+                        <div class="user-stats" style="margin-top: 0.5rem;">
+                            <span>👥 ${user.followers} followers</span>
+                            <span>⭐ ${user.achievements} achievements</span>
+                        </div>
+                    </div>
+                    <button class="follow-btn" onclick="toggleFollow('${user.id}', this)">
+                        + Follow
+                    </button>
+                </div>
+            `,
+          )
+          .join("");
+      }
+
+      function renderCurrentUser() {
+        const user = socialSystem.getCurrentUser();
+        document.getElementById("currentUserAvatar").textContent = user.avatar;
+        document.getElementById("currentUsername").textContent = user.username;
+        document.getElementById("currentFollowers").textContent =
+          user.followers;
+        document.getElementById("currentFollowing").textContent =
+          user.following;
+        document.getElementById("currentItems").textContent =
+          user.itemsRecycled;
+        document.getElementById("currentStreak").textContent = user.streak;
+      }
+
+      function toggleFollow(userId, button) {
+        const following = button.classList.contains("following");
+
+        if (following) {
+          socialSystem.unfollowUser(userId);
+          button.textContent = "+ Follow";
+          button.classList.remove("following");
+        } else {
+          socialSystem.followUser(userId);
+          button.textContent = "✓ Following";
+          button.classList.add("following");
+        }
+
+        renderFollowing();
+        renderCurrentUser();
+      }
+
+      function switchTab(event, tabName) {
+        // Hide all tabs
+        document.querySelectorAll(".tab-content").forEach((tab) => {
+          tab.classList.remove("active");
+        });
+        document.querySelectorAll(".tab-btn").forEach((btn) => {
+          btn.classList.remove("active");
+        });
+
+        // Show selected tab
+        document.getElementById(tabName).classList.add("active");
+        event.target.classList.add("active");
+
+        // Render content
+        if (tabName === "users") renderUsers();
+        else if (tabName === "following") renderFollowing();
+        else if (tabName === "recommendations") renderRecommended();
+      }
+
+      // Initial render
+      renderUsers();
+      renderFollowing();
+      renderRecommended();
+      renderCurrentUser();
+
+      // Theme toggle
+      document
+        .getElementById("themeToggle")
+        .addEventListener("click", function () {
+          document.body.classList.toggle("dark-mode");
+          localStorage.setItem(
+            "theme",
+            document.body.classList.contains("dark-mode") ? "dark" : "light",
+          );
+        });
+
+      if (localStorage.getItem("theme") === "dark") {
+        document.body.classList.add("dark-mode");
+      }
+    </script>
+  </body>
+</html>

@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Achievements & Badges - Smart E-Waste Bin System</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <style>
+      .achievements-container {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+        gap: 2rem;
+        margin-bottom: 3rem;
+      }
+
+      .achievement-card {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        border-radius: 12px;
+        padding: 2rem;
+        text-align: center;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .achievement-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+      }
+
+      .achievement-card.locked {
+        opacity: 0.5;
+        background: linear-gradient(135deg, #999 0%, #666 100%);
+      }
+
+      .achievement-icon {
+        font-size: 4rem;
+        margin-bottom: 1rem;
+        display: block;
+      }
+
+      .achievement-name {
+        font-size: 1.2rem;
+        font-weight: bold;
+        margin-bottom: 0.5rem;
+        color: white;
+      }
+
+      .achievement-description {
+        font-size: 0.9rem;
+        color: rgba(255, 255, 255, 0.9);
+        margin-bottom: 1rem;
+      }
+
+      .progress-bar {
+        width: 100%;
+        height: 8px;
+        background: rgba(255, 255, 255, 0.2);
+        border-radius: 4px;
+        overflow: hidden;
+        margin-bottom: 0.5rem;
+      }
+
+      .progress-fill {
+        height: 100%;
+        background: #4ade80;
+        transition: width 0.3s ease;
+      }
+
+      .achievement-stats {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 2rem;
+        margin-bottom: 3rem;
+      }
+
+      .stat-box {
+        background: var(--card-bg);
+        padding: 2rem;
+        border-radius: 12px;
+        text-align: center;
+        border-left: 4px solid var(--primary-color);
+      }
+
+      .stat-number {
+        font-size: 2.5rem;
+        font-weight: bold;
+        color: var(--primary-color);
+      }
+
+      .stat-label {
+        color: var(--text-secondary);
+        margin-top: 0.5rem;
+      }
+
+      .unlock-date {
+        font-size: 0.8rem;
+        color: rgba(255, 255, 255, 0.7);
+        margin-top: 1rem;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Navigation -->
+    <nav class="navbar">
+      <div class="container nav-container">
+        <div class="logo">
+          <i class="fas fa-recycle"></i>
+          <span>EcoWaste</span>
+        </div>
+        <ul class="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="achievements.html" class="active">Achievements</a></li>
+          <li><a href="analytics.html">Analytics</a></li>
+          <li><a href="community.html">Community</a></li>
+        </ul>
+        <div class="nav-actions">
+          <button class="theme-toggle" id="themeToggle">
+            <i class="fas fa-moon"></i>
+          </button>
+          <div class="language-switcher">
+            <button class="language-btn active" onclick="setLanguage('en')">
+              EN
+            </button>
+            <button class="language-btn" onclick="setLanguage('hi')">HI</button>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container" style="padding: 2rem 0">
+      <h1 style="text-align: center; margin-bottom: 1rem">
+        🏆 Your Achievements
+      </h1>
+      <p
+        style="
+          text-align: center;
+          color: var(--text-secondary);
+          margin-bottom: 3rem;
+        "
+      >
+        Unlock badges and reach milestones as you recycle more!
+      </p>
+
+      <!-- Stats Section -->
+      <div class="achievement-stats">
+        <div class="stat-box">
+          <div class="stat-number" id="unlockedCount">0</div>
+          <div class="stat-label">Achievements Unlocked</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-number" id="totalCount">0</div>
+          <div class="stat-label">Total Achievements</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-number" id="progressPercent">0%</div>
+          <div class="stat-label">Overall Progress</div>
+        </div>
+      </div>
+
+      <!-- Achievements Grid -->
+      <h2 style="margin-top: 3rem; margin-bottom: 2rem">All Achievements</h2>
+      <div class="achievements-container" id="achievementsContainer"></div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/achievements.js"></script>
+    <script src="js/i18n.js"></script>
+    <script src="js/analytics.js"></script>
+    <script src="js/social-system.js"></script>
+    <script>
+      function renderAchievements() {
+        const container = document.getElementById("achievementsContainer");
+        const achievements = achievementsManager.getAllAchievements();
+        const stats = achievementsManager.getAchievementStats();
+
+        document.getElementById("unlockedCount").textContent = stats.unlocked;
+        document.getElementById("totalCount").textContent = stats.total;
+        document.getElementById("progressPercent").textContent =
+          Math.round((stats.unlocked / stats.total) * 100) + "%";
+
+        container.innerHTML = Object.values(achievements)
+          .map((achievement) => {
+            const progress = (
+              (achievement.progress / achievement.maxProgress) *
+              100
+            ).toFixed(0);
+            const isUnlocked = achievement.unlocked;
+
+            return `
+                    <div class="achievement-card ${isUnlocked ? "" : "locked"}">
+                        <span class="achievement-icon">${achievement.icon}</span>
+                        <div class="achievement-name">${achievement.name}</div>
+                        <div class="achievement-description">${achievement.description}</div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: ${progress}%"></div>
+                        </div>
+                        <div style="font-size: 0.85rem; color: ${isUnlocked ? "#4ade80" : "rgba(255,255,255,0.8)"};">
+                            ${achievement.progress} / ${achievement.maxProgress}
+                        </div>
+                        ${isUnlocked ? `<div class="unlock-date">✓ Unlocked on ${new Date(achievement.date).toLocaleDateString()}</div>` : ""}
+                    </div>
+                `;
+          })
+          .join("");
+      }
+
+      renderAchievements();
+
+      // Theme toggle
+      document
+        .getElementById("themeToggle")
+        ?.addEventListener("click", function () {
+          document.body.classList.toggle("dark-mode");
+          localStorage.setItem(
+            "theme",
+            document.body.classList.contains("dark-mode") ? "dark" : "light",
+          );
+        });
+
+      // Initialize theme
+      if (localStorage.getItem("theme") === "dark") {
+        document.body.classList.add("dark-mode");
+      }
+    </script>
+  </body>
+</html>

@@ -1,0 +1,1203 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Dashboard - EcoWaste</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/admin.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    />
+  </head>
+  <body>
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+      <div class="container nav-container">
+        <div class="logo">
+          <i class="fas fa-recycle"></i>
+          <span>EcoWaste</span>
+        </div>
+        <ul class="nav-links" id="navLinks">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="bin-finder.html">Find Bins</a></li>
+          <li><a href="scan.html">Scan Waste</a></li>
+          <li><a href="profile.html">My Profile</a></li>
+          <li><a href="admin.html" class="active">Admin</a></li>
+        </ul>
+        <div class="nav-actions">
+          <button
+            class="theme-toggle"
+            id="themeToggle"
+            aria-label="Toggle dark mode"
+          >
+            <i class="fas fa-moon"></i>
+          </button>
+          <button
+            class="btn-profile"
+            onclick="location.href = 'profile.html'"
+            aria-label="Open profile"
+          >
+            <i class="fas fa-user"></i>
+            <span id="userName">Guest</span>
+          </button>
+          <button
+            class="btn-hamburger"
+            id="hamburger"
+            aria-label="Toggle navigation"
+          >
+            <i class="fas fa-bars"></i>
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Admin Container -->
+    <div class="admin-container">
+      <!-- Sidebar -->
+      <aside class="admin-sidebar">
+        <div class="admin-menu">
+          <button class="admin-menu-item active" data-view="overview">
+            <i class="fas fa-tachometer-alt"></i>
+            <span>Overview</span>
+          </button>
+          <button class="admin-menu-item" data-view="bins">
+            <i class="fas fa-dumpster"></i>
+            <span>Bins Management</span>
+          </button>
+          <button class="admin-menu-item" data-view="analytics">
+            <i class="fas fa-chart-bar"></i>
+            <span>Analytics</span>
+          </button>
+          <button class="admin-menu-item" data-view="users">
+            <i class="fas fa-users"></i>
+            <span>Users</span>
+          </button>
+          <button class="admin-menu-item" data-view="routes">
+            <i class="fas fa-route"></i>
+            <span>Route Optimizer</span>
+          </button>
+          <button class="admin-menu-item" data-view="alerts">
+            <i class="fas fa-bell"></i>
+            <span>Alerts</span>
+            <span class="alert-badge" id="alertCount">3</span>
+          </button>
+        </div>
+      </aside>
+
+      <!-- Main Content -->
+      <main class="admin-main">
+        <!-- Overview View -->
+        <div class="admin-view active" id="overviewView">
+          <div class="admin-header">
+            <h1><i class="fas fa-tachometer-alt"></i> Dashboard Overview</h1>
+            <button class="btn btn-primary" onclick="refreshData()">
+              <i class="fas fa-sync-alt"></i>
+              Refresh Data
+            </button>
+          </div>
+
+          <!-- Quick Stats -->
+          <div class="quick-stats">
+            <div class="quick-stat-card">
+              <div
+                class="quick-stat-icon"
+                style="
+                  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+                "
+              >
+                <i class="fas fa-dumpster"></i>
+              </div>
+              <div class="quick-stat-content">
+                <div class="quick-stat-value" id="totalBins">0</div>
+                <div class="quick-stat-label">Total Bins</div>
+                <div class="quick-stat-change positive">
+                  <i class="fas fa-arrow-up"></i> 2 this month
+                </div>
+              </div>
+            </div>
+            <div class="quick-stat-card">
+              <div
+                class="quick-stat-icon"
+                style="
+                  background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+                "
+              >
+                <i class="fas fa-recycle"></i>
+              </div>
+              <div class="quick-stat-content">
+                <div class="quick-stat-value" id="totalRecycled">0</div>
+                <div class="quick-stat-label">Items Recycled</div>
+                <div class="quick-stat-change positive">
+                  <i class="fas fa-arrow-up"></i> +12% vs last month
+                </div>
+              </div>
+            </div>
+            <div class="quick-stat-card">
+              <div
+                class="quick-stat-icon"
+                style="
+                  background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+                "
+              >
+                <i class="fas fa-users"></i>
+              </div>
+              <div class="quick-stat-content">
+                <div class="quick-stat-value" id="activeUsers">0</div>
+                <div class="quick-stat-label">Active Users</div>
+                <div class="quick-stat-change positive">
+                  <i class="fas fa-arrow-up"></i> +8% vs last month
+                </div>
+              </div>
+            </div>
+            <div class="quick-stat-card">
+              <div
+                class="quick-stat-icon"
+                style="
+                  background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+                "
+              >
+                <i class="fas fa-exclamation-triangle"></i>
+              </div>
+              <div class="quick-stat-content">
+                <div class="quick-stat-value" id="alertsCount">0</div>
+                <div class="quick-stat-label">Active Alerts</div>
+                <div class="quick-stat-change negative">
+                  <i class="fas fa-arrow-down"></i> 2 need attention
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bins Map & Status -->
+          <div class="admin-grid">
+            <div class="admin-card">
+              <div class="card-header">
+                <h3>
+                  <i class="fas fa-map-marked-alt"></i> Bins Geographic Overview
+                </h3>
+              </div>
+              <div id="adminMap" class="admin-map"></div>
+            </div>
+
+            <div class="admin-card">
+              <div class="card-header">
+                <h3>
+                  <i class="fas fa-chart-pie"></i> Bin Status Distribution
+                </h3>
+              </div>
+              <canvas id="binStatusChart" style="max-height: 300px"></canvas>
+            </div>
+          </div>
+
+          <!-- Recent Activity & Alerts -->
+          <div class="admin-grid">
+            <div class="admin-card">
+              <div class="card-header">
+                <h3><i class="fas fa-clock"></i> Recent Activity</h3>
+              </div>
+              <div id="recentActivity" class="activity-list">
+                <!-- Activity items will be loaded here -->
+              </div>
+            </div>
+
+            <div class="admin-card">
+              <div class="card-header">
+                <h3><i class="fas fa-bell"></i> Critical Alerts</h3>
+              </div>
+              <div id="criticalAlerts" class="alerts-list">
+                <!-- Alerts will be loaded here -->
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bins Management View -->
+        <div class="admin-view" id="binsView">
+          <div class="admin-header">
+            <div>
+              <h1><i class="fas fa-dumpster"></i> Bins Management</h1>
+              <p
+                class="header-subtitle"
+                style="margin-top: 0.5rem; color: var(--text-secondary)"
+              >
+                Monitor and manage all recycling bins in the network
+              </p>
+            </div>
+            <button class="btn btn-primary" onclick="showAddBinModal()">
+              <i class="fas fa-plus"></i>
+              Add New Bin
+            </button>
+          </div>
+
+          <!-- Stats Overview -->
+          <div
+            class="bins-stats"
+            style="
+              display: grid;
+              grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+              gap: 1rem;
+              margin-bottom: 2rem;
+            "
+          >
+            <div
+              class="stat-card"
+              style="
+                background: linear-gradient(135deg, #10b981, #059669);
+                color: white;
+                padding: 1.5rem;
+                border-radius: 12px;
+              "
+            >
+              <i
+                class="fas fa-check-circle"
+                style="font-size: 2rem; margin-bottom: 0.5rem"
+              ></i>
+              <div
+                class="stat-value"
+                id="activeBinsCount"
+                style="font-size: 1.75rem; font-weight: 700"
+              >
+                0
+              </div>
+              <div class="stat-label">Active Bins</div>
+            </div>
+            <div
+              class="stat-card"
+              style="
+                background: linear-gradient(135deg, #f59e0b, #d97706);
+                color: white;
+                padding: 1.5rem;
+                border-radius: 12px;
+              "
+            >
+              <i
+                class="fas fa-exclamation-triangle"
+                style="font-size: 2rem; margin-bottom: 0.5rem"
+              ></i>
+              <div
+                class="stat-value"
+                id="needsMaintenanceCount"
+                style="font-size: 1.75rem; font-weight: 700"
+              >
+                0
+              </div>
+              <div class="stat-label">Need Maintenance</div>
+            </div>
+            <div
+              class="stat-card"
+              style="
+                background: linear-gradient(135deg, #ef4444, #dc2626);
+                color: white;
+                padding: 1.5rem;
+                border-radius: 12px;
+              "
+            >
+              <i
+                class="fas fa-times-circle"
+                style="font-size: 2rem; margin-bottom: 0.5rem"
+              ></i>
+              <div
+                class="stat-value"
+                id="fullBinsCount"
+                style="font-size: 1.75rem; font-weight: 700"
+              >
+                0
+              </div>
+              <div class="stat-label">Full/Offline</div>
+            </div>
+            <div
+              class="stat-card"
+              style="
+                background: linear-gradient(135deg, #3b82f6, #2563eb);
+                color: white;
+                padding: 1.5rem;
+                border-radius: 12px;
+              "
+            >
+              <i
+                class="fas fa-bar-chart"
+                style="font-size: 2rem; margin-bottom: 0.5rem"
+              ></i>
+              <div
+                class="stat-value"
+                id="avgFillLevel"
+                style="font-size: 1.75rem; font-weight: 700"
+              >
+                0%
+              </div>
+              <div class="stat-label">Avg Fill Level</div>
+            </div>
+          </div>
+
+          <!-- Filters & Search -->
+          <div class="admin-card" style="margin-bottom: 2rem">
+            <div class="card-header">
+              <h3 style="margin: 0">
+                <i class="fas fa-filter"></i> Filter & Search
+              </h3>
+            </div>
+            <div
+              style="
+                padding: 1.5rem;
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+                gap: 1rem;
+              "
+            >
+              <input
+                type="search"
+                placeholder="Search by Bin ID or Location..."
+                id="binSearch"
+                class="search-input"
+                style="
+                  padding: 0.75rem;
+                  border-radius: 8px;
+                  border: 1px solid var(--border-color);
+                "
+              />
+              <select
+                id="binStatusFilter"
+                class="filter-select"
+                style="
+                  padding: 0.75rem;
+                  border-radius: 8px;
+                  border: 1px solid var(--border-color);
+                "
+              >
+                <option value="all">📊 All Status</option>
+                <option value="active">✅ Active</option>
+                <option value="nearly-full">⚠️ Nearly Full (>80%)</option>
+                <option value="full">🔴 Full (>95%)</option>
+                <option value="maintenance">🔧 Maintenance</option>
+                <option value="offline">⛔ Offline</option>
+              </select>
+              <select
+                id="binLocationFilter"
+                class="filter-select"
+                style="
+                  padding: 0.75rem;
+                  border-radius: 8px;
+                  border: 1px solid var(--border-color);
+                "
+              >
+                <option value="all">📍 All Locations</option>
+                <option value="downtown">Downtown</option>
+                <option value="suburbs">Suburbs</option>
+                <option value="industrial">Industrial Zone</option>
+                <option value="residential">Residential</option>
+              </select>
+              <button
+                class="btn"
+                style="
+                  background: var(--bg-secondary);
+                  border: none;
+                  border-radius: 8px;
+                  cursor: pointer;
+                  padding: 0.75rem;
+                "
+                onclick="resetBinFilters()"
+              >
+                <i class="fas fa-redo"></i> Reset Filters
+              </button>
+            </div>
+          </div>
+
+          <!-- Bins Grid View -->
+          <div class="admin-card" style="margin-bottom: 2rem">
+            <div class="card-header">
+              <h3 style="margin: 0">
+                <i class="fas fa-th-large"></i> Bins Grid View
+              </h3>
+              <div style="display: flex; gap: 0.5rem">
+                <button
+                  class="btn-view-toggle active"
+                  data-view="grid"
+                  style="
+                    background: var(--primary-color);
+                    color: white;
+                    padding: 0.5rem 1rem;
+                    border: none;
+                    border-radius: 6px;
+                    cursor: pointer;
+                  "
+                >
+                  <i class="fas fa-th-large"></i> Grid
+                </button>
+                <button
+                  class="btn-view-toggle"
+                  data-view="list"
+                  style="
+                    background: var(--bg-secondary);
+                    color: var(--text-primary);
+                    padding: 0.5rem 1rem;
+                    border: none;
+                    border-radius: 6px;
+                    cursor: pointer;
+                  "
+                >
+                  <i class="fas fa-list"></i> List
+                </button>
+              </div>
+            </div>
+            <div
+              id="binsGridContainer"
+              style="
+                display: grid;
+                grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+                gap: 1.5rem;
+                padding: 1.5rem;
+              "
+            >
+              <!-- Bin cards will be loaded here -->
+            </div>
+          </div>
+
+          <!-- Bins Table (List View) -->
+          <div class="admin-card" id="binsTableView" style="display: none">
+            <div class="card-header">
+              <h3 style="margin: 0">
+                <i class="fas fa-list"></i> Bins Detailed List
+              </h3>
+            </div>
+            <div class="table-container">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Bin ID</th>
+                    <th>Location</th>
+                    <th>Status</th>
+                    <th>Fill Level</th>
+                    <th>Last Maintenance</th>
+                    <th>Rating</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="binsTableBody">
+                  <!-- Rows will be loaded here -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Analytics View -->
+        <div class="admin-view" id="analyticsView">
+          <div class="admin-header">
+            <div>
+              <h1><i class="fas fa-chart-bar"></i> Analytics & Reports</h1>
+              <p
+                class="header-subtitle"
+                style="margin-top: 0.5rem; color: var(--text-secondary)"
+              >
+                Track recycling metrics, trends, and environmental impact
+              </p>
+            </div>
+            <div style="display: flex; gap: 1rem">
+              <select
+                id="analyticsDateFilter"
+                class="filter-select"
+                style="
+                  padding: 0.75rem;
+                  border-radius: 8px;
+                  border: 1px solid var(--border-color);
+                "
+              >
+                <option value="7">📅 Last 7 days</option>
+                <option value="30" selected>📅 Last 30 days</option>
+                <option value="90">📅 Last 90 days</option>
+                <option value="365">📅 Last Year</option>
+              </select>
+              <button class="btn btn-primary" onclick="exportAnalyticsData()">
+                <i class="fas fa-download"></i> Export Report
+              </button>
+            </div>
+          </div>
+
+          <!-- Key Performance Indicators -->
+          <div
+            class="analytics-kpi-grid"
+            style="
+              display: grid;
+              grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+              gap: 1rem;
+              margin-bottom: 2rem;
+            "
+          >
+            <div
+              class="kpi-card"
+              style="
+                background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+                color: white;
+                padding: 1.5rem;
+                border-radius: 12px;
+                position: relative;
+                overflow: hidden;
+              "
+            >
+              <div
+                style="
+                  position: absolute;
+                  top: -50%;
+                  right: -50%;
+                  width: 200px;
+                  height: 200px;
+                  background: rgba(255, 255, 255, 0.1);
+                  border-radius: 50%;
+                "
+              ></div>
+              <div style="position: relative; z-index: 1">
+                <div
+                  style="
+                    display: flex;
+                    align-items: center;
+                    justify-content: space-between;
+                    margin-bottom: 0.75rem;
+                  "
+                >
+                  <div style="font-size: 2rem">
+                    <i class="fas fa-recycle"></i>
+                  </div>
+                  <span
+                    style="font-size: 0.75rem; opacity: 0.9; font-weight: 600"
+                    >+18%</span
+                  >
+                </div>
+                <div
+                  style="font-size: 2rem; font-weight: 700"
+                  id="kpiTotalItems"
+                >
+                  0
+                </div>
+                <div style="font-size: 0.875rem; opacity: 0.9">
+                  Items Recycled
+                </div>
+              </div>
+            </div>
+
+            <div
+              class="kpi-card"
+              style="
+                background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+                color: white;
+                padding: 1.5rem;
+                border-radius: 12px;
+                position: relative;
+                overflow: hidden;
+              "
+            >
+              <div
+                style="
+                  position: absolute;
+                  top: -50%;
+                  right: -50%;
+                  width: 200px;
+                  height: 200px;
+                  background: rgba(255, 255, 255, 0.1);
+                  border-radius: 50%;
+                "
+              ></div>
+              <div style="position: relative; z-index: 1">
+                <div
+                  style="
+                    display: flex;
+                    align-items: center;
+                    justify-content: space-between;
+                    margin-bottom: 0.75rem;
+                  "
+                >
+                  <div style="font-size: 2rem"><i class="fas fa-leaf"></i></div>
+                  <span
+                    style="font-size: 0.75rem; opacity: 0.9; font-weight: 600"
+                    >-22%</span
+                  >
+                </div>
+                <div style="font-size: 2rem; font-weight: 700" id="kpiCO2Saved">
+                  0
+                </div>
+                <div style="font-size: 0.875rem; opacity: 0.9">
+                  CO₂ Prevented (kg)
+                </div>
+              </div>
+            </div>
+
+            <div
+              class="kpi-card"
+              style="
+                background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+                color: white;
+                padding: 1.5rem;
+                border-radius: 12px;
+                position: relative;
+                overflow: hidden;
+              "
+            >
+              <div
+                style="
+                  position: absolute;
+                  top: -50%;
+                  right: -50%;
+                  width: 200px;
+                  height: 200px;
+                  background: rgba(255, 255, 255, 0.1);
+                  border-radius: 50%;
+                "
+              ></div>
+              <div style="position: relative; z-index: 1">
+                <div
+                  style="
+                    display: flex;
+                    align-items: center;
+                    justify-content: space-between;
+                    margin-bottom: 0.75rem;
+                  "
+                >
+                  <div style="font-size: 2rem">
+                    <i class="fas fa-users"></i>
+                  </div>
+                  <span
+                    style="font-size: 0.75rem; opacity: 0.9; font-weight: 600"
+                    >+12%</span
+                  >
+                </div>
+                <div
+                  style="font-size: 2rem; font-weight: 700"
+                  id="kpiActiveUsers"
+                >
+                  0
+                </div>
+                <div style="font-size: 0.875rem; opacity: 0.9">
+                  Active Contributors
+                </div>
+              </div>
+            </div>
+
+            <div
+              class="kpi-card"
+              style="
+                background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+                color: white;
+                padding: 1.5rem;
+                border-radius: 12px;
+                position: relative;
+                overflow: hidden;
+              "
+            >
+              <div
+                style="
+                  position: absolute;
+                  top: -50%;
+                  right: -50%;
+                  width: 200px;
+                  height: 200px;
+                  background: rgba(255, 255, 255, 0.1);
+                  border-radius: 50%;
+                "
+              ></div>
+              <div style="position: relative; z-index: 1">
+                <div
+                  style="
+                    display: flex;
+                    align-items: center;
+                    justify-content: space-between;
+                    margin-bottom: 0.75rem;
+                  "
+                >
+                  <div style="font-size: 2rem">
+                    <i class="fas fa-rupee-sign"></i>
+                  </div>
+                  <span
+                    style="font-size: 0.75rem; opacity: 0.9; font-weight: 600"
+                    >+25%</span
+                  >
+                </div>
+                <div
+                  style="font-size: 2rem; font-weight: 700"
+                  id="kpiTotalValue"
+                >
+                  ₹0
+                </div>
+                <div style="font-size: 0.875rem; opacity: 0.9">Total Value</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Charts Section -->
+          <div
+            class="admin-grid"
+            style="
+              display: grid;
+              grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+              gap: 1.5rem;
+              margin-bottom: 2rem;
+            "
+          >
+            <div class="admin-card">
+              <div class="card-header">
+                <h3>
+                  <i class="fas fa-chart-line"></i> Recycling Trend (30 Days)
+                </h3>
+                <small style="color: var(--text-secondary)"
+                  >Items recycled over time</small
+                >
+              </div>
+              <canvas
+                id="recyclingTrendChart"
+                style="max-height: 300px"
+              ></canvas>
+            </div>
+
+            <div class="admin-card">
+              <div class="card-header">
+                <h3>
+                  <i class="fas fa-chart-pie"></i> Waste Categories Distribution
+                </h3>
+                <small style="color: var(--text-secondary)"
+                  >Breakdown by material type</small
+                >
+              </div>
+              <canvas
+                id="wasteCategoriesChart"
+                style="max-height: 300px"
+              ></canvas>
+            </div>
+          </div>
+
+          <!-- Top Performers & Categories -->
+          <div
+            class="admin-grid"
+            style="
+              display: grid;
+              grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+              gap: 1.5rem;
+              margin-bottom: 2rem;
+            "
+          >
+            <div class="admin-card">
+              <div class="card-header">
+                <h3><i class="fas fa-star"></i> Top 5 Bins by Performance</h3>
+              </div>
+              <div id="topBinsContainer" style="padding: 1rem">
+                <!-- Top bins will be loaded here -->
+              </div>
+            </div>
+
+            <div class="admin-card">
+              <div class="card-header">
+                <h3><i class="fas fa-trophy"></i> Top Contributors</h3>
+              </div>
+              <div id="topContributorsContainer" style="padding: 1rem">
+                <!-- Top contributors will be loaded here -->
+              </div>
+            </div>
+
+            <div class="admin-card">
+              <div class="card-header">
+                <h3>
+                  <i class="fas fa-trash-alt"></i> Most Common Waste Items
+                </h3>
+              </div>
+              <div id="commonWasteContainer" style="padding: 1rem">
+                <!-- Common waste items will be loaded here -->
+              </div>
+            </div>
+          </div>
+
+          <!-- Detailed Performance Chart -->
+          <div class="admin-card">
+            <div class="card-header">
+              <h3>
+                <i class="fas fa-map-marker-alt"></i> Bins Performance
+                Comparison
+              </h3>
+              <small style="color: var(--text-secondary)"
+                >Items collected per bin location</small
+              >
+            </div>
+            <canvas id="binPerformanceChart" style="max-height: 350px"></canvas>
+          </div>
+
+          <!-- Export Options -->
+          <div class="admin-card" style="margin-top: 2rem">
+            <div class="card-header">
+              <h3><i class="fas fa-file-export"></i> Export Options</h3>
+            </div>
+            <div
+              style="
+                padding: 1.5rem;
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+                gap: 1rem;
+              "
+            >
+              <button
+                class="export-btn"
+                onclick="exportToCSV()"
+                style="
+                  padding: 1rem;
+                  border: 2px solid var(--primary-color);
+                  background: transparent;
+                  color: var(--primary-color);
+                  border-radius: 8px;
+                  cursor: pointer;
+                  font-weight: 600;
+                  transition: all 0.3s;
+                "
+              >
+                <i class="fas fa-file-csv"></i> Export CSV
+              </button>
+              <button
+                class="export-btn"
+                onclick="exportToPDF()"
+                style="
+                  padding: 1rem;
+                  border: 2px solid #ef4444;
+                  background: transparent;
+                  color: #ef4444;
+                  border-radius: 8px;
+                  cursor: pointer;
+                  font-weight: 600;
+                  transition: all 0.3s;
+                "
+              >
+                <i class="fas fa-file-pdf"></i> Export PDF
+              </button>
+              <button
+                class="export-btn"
+                onclick="exportToExcel()"
+                style="
+                  padding: 1rem;
+                  border: 2px solid #10b981;
+                  background: transparent;
+                  color: #10b981;
+                  border-radius: 8px;
+                  cursor: pointer;
+                  font-weight: 600;
+                  transition: all 0.3s;
+                "
+              >
+                <i class="fas fa-file-excel"></i> Export Excel
+              </button>
+              <button
+                class="export-btn"
+                onclick="printReport()"
+                style="
+                  padding: 1rem;
+                  border: 2px solid #3b82f6;
+                  background: transparent;
+                  color: #3b82f6;
+                  border-radius: 8px;
+                  cursor: pointer;
+                  font-weight: 600;
+                  transition: all 0.3s;
+                "
+              >
+                <i class="fas fa-print"></i> Print Report
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Users View -->
+        <div class="admin-view" id="usersView">
+          <div class="admin-header">
+            <div>
+              <h1><i class="fas fa-users"></i> Users Management</h1>
+              <p
+                class="header-subtitle"
+                style="margin-top: 0.5rem; color: var(--text-secondary)"
+              >
+                Manage community users, activity, and engagement
+              </p>
+            </div>
+            <div style="display: flex; gap: 1rem">
+              <button class="btn" onclick="exportUsersCSV()">
+                <i class="fas fa-file-csv"></i>
+                Export CSV
+              </button>
+              <button class="btn btn-primary">
+                <i class="fas fa-user-plus"></i>
+                Add User
+              </button>
+            </div>
+          </div>
+
+          <!-- Users Stats -->
+          <div class="users-stats">
+            <div class="users-stat-card">
+              <div class="users-stat-icon" style="background: #10b981">
+                <i class="fas fa-user-check"></i>
+              </div>
+              <div>
+                <div class="users-stat-value" id="usersTotal">0</div>
+                <div class="users-stat-label">Total Users</div>
+              </div>
+            </div>
+            <div class="users-stat-card">
+              <div class="users-stat-icon" style="background: #3b82f6">
+                <i class="fas fa-user-clock"></i>
+              </div>
+              <div>
+                <div class="users-stat-value" id="usersActive">0</div>
+                <div class="users-stat-label">Active (30d)</div>
+              </div>
+            </div>
+            <div class="users-stat-card">
+              <div class="users-stat-icon" style="background: #f59e0b">
+                <i class="fas fa-medal"></i>
+              </div>
+              <div>
+                <div class="users-stat-value" id="usersTop">0</div>
+                <div class="users-stat-label">Top Performers</div>
+              </div>
+            </div>
+            <div class="users-stat-card">
+              <div class="users-stat-icon" style="background: #ef4444">
+                <i class="fas fa-user-slash"></i>
+              </div>
+              <div>
+                <div class="users-stat-value" id="usersInactive">0</div>
+                <div class="users-stat-label">Inactive</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Filters & Search -->
+          <div class="admin-card">
+            <div class="card-header">
+              <h3 style="margin: 0"><i class="fas fa-filter"></i> Filter Users</h3>
+            </div>
+            <div class="users-filters">
+              <input
+                type="search"
+                placeholder="Search by name or email..."
+                id="userSearch"
+                class="search-input"
+              />
+              <select id="userStatusFilter" class="filter-select">
+                <option value="all">All Status</option>
+                <option value="active">Active</option>
+                <option value="inactive">Inactive</option>
+              </select>
+              <select id="userRoleFilter" class="filter-select">
+                <option value="all">All Roles</option>
+                <option value="member">Member</option>
+                <option value="admin">Admin</option>
+                <option value="volunteer">Volunteer</option>
+              </select>
+              <button class="btn" onclick="resetUserFilters()">
+                <i class="fas fa-redo"></i> Reset
+              </button>
+              <div class="view-toggle">
+                <button class="btn-view-toggle active" data-view="grid">
+                  <i class="fas fa-th-large"></i> Grid
+                </button>
+                <button class="btn-view-toggle" data-view="list">
+                  <i class="fas fa-list"></i> List
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Users Grid -->
+          <div class="admin-card" id="usersGridView">
+            <div class="card-header">
+              <h3 style="margin: 0"><i class="fas fa-id-card"></i> User Cards</h3>
+            </div>
+            <div id="usersGrid" class="users-grid">
+              <!-- User cards will be loaded here -->
+            </div>
+          </div>
+
+          <!-- Users Table (List View) -->
+          <div class="admin-card" id="usersTableView" style="display: none">
+            <div class="card-header">
+              <div class="card-title">Registered Users</div>
+            </div>
+            <div class="table-container">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Status</th>
+                    <th>Role</th>
+                    <th>Items</th>
+                    <th>Points</th>
+                    <th>CO₂ Saved</th>
+                    <th>Joined</th>
+                  </tr>
+                </thead>
+                <tbody id="usersTableBody">
+                  <!-- Rows will be loaded here -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Route Optimizer View -->
+        <div class="admin-view" id="routesView">
+            <div class="admin-header">
+              <h1><i class="fas fa-route"></i> Route Optimizer</h1>
+              <button class="btn btn-primary" onclick="generateRoutes()">
+                <i class="fas fa-magic"></i>
+                Generate Routes
+              </button>
+            </div>
+            <div class="admin-grid">
+              <div class="admin-card">
+                <div class="card-header">
+                  <h3>
+                    <i class="fas fa-truck"></i> Suggested Collection Routes
+                  </h3>
+                </div>
+                <div id="routesList" class="routes-list"></div>
+              </div>
+              <div class="admin-card">
+                <div class="card-header">
+                  <h3><i class="fas fa-map"></i> Route Summary</h3>
+                </div>
+                <div class="route-summary">
+                  <div class="route-summary-item">
+                    <span>Total Bins</span>
+                    <strong id="routeBins">0</strong>
+                  </div>
+                  <div class="route-summary-item">
+                    <span>Estimated Distance</span>
+                    <strong id="routeDistance">0 km</strong>
+                  </div>
+                  <div class="route-summary-item">
+                    <span>Estimated Time</span>
+                    <strong id="routeTime">0 hrs</strong>
+                  </div>
+                  <div class="route-summary-item">
+                    <span>Priority Bins</span>
+                    <strong id="routePriority">0</strong>
+                  </div>
+                </div>
+                <div class="route-hint">
+                  Routes prioritize bins with 80%+ fill level and maintenance
+                  alerts.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Alerts View -->
+        <div class="admin-view" id="alertsView">
+          <div class="admin-header">
+            <div>
+              <h1><i class="fas fa-bell"></i> System Alerts</h1>
+              <p
+                class="header-subtitle"
+                style="margin-top: 0.5rem; color: var(--text-secondary)"
+              >
+                Monitor critical issues, maintenance, and capacity warnings
+              </p>
+            </div>
+            <div class="alerts-actions">
+              <button class="btn" onclick="refreshAlerts()">
+                <i class="fas fa-sync-alt"></i>
+                Refresh
+              </button>
+              <button class="btn btn-outline" onclick="clearAllAlerts()">
+                <i class="fas fa-check-double"></i>
+                Mark All as Read
+              </button>
+            </div>
+          </div>
+
+          <!-- Alerts Stats -->
+          <div class="alerts-stats">
+            <div class="alerts-stat-card">
+              <div class="alerts-stat-icon" style="background: #3b82f6">
+                <i class="fas fa-bell"></i>
+              </div>
+              <div>
+                <div class="alerts-stat-value" id="alertsTotal">0</div>
+                <div class="alerts-stat-label">Total Alerts</div>
+              </div>
+            </div>
+            <div class="alerts-stat-card">
+              <div class="alerts-stat-icon" style="background: #ef4444">
+                <i class="fas fa-exclamation-circle"></i>
+              </div>
+              <div>
+                <div class="alerts-stat-value" id="alertsCritical">0</div>
+                <div class="alerts-stat-label">Critical</div>
+              </div>
+            </div>
+            <div class="alerts-stat-card">
+              <div class="alerts-stat-icon" style="background: #f59e0b">
+                <i class="fas fa-exclamation-triangle"></i>
+              </div>
+              <div>
+                <div class="alerts-stat-value" id="alertsWarning">0</div>
+                <div class="alerts-stat-label">Warnings</div>
+              </div>
+            </div>
+            <div class="alerts-stat-card">
+              <div class="alerts-stat-icon" style="background: #10b981">
+                <i class="fas fa-tools"></i>
+              </div>
+              <div>
+                <div class="alerts-stat-value" id="alertsMaintenance">0</div>
+                <div class="alerts-stat-label">Maintenance</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Filters -->
+          <div class="admin-card">
+            <div class="card-header">
+              <h3 style="margin: 0"><i class="fas fa-filter"></i> Filter Alerts</h3>
+            </div>
+            <div class="alerts-filters">
+              <input
+                type="search"
+                placeholder="Search by bin name or message..."
+                id="alertSearch"
+                class="search-input"
+              />
+              <select id="alertTypeFilter" class="filter-select">
+                <option value="all">All Types</option>
+                <option value="critical">Critical</option>
+                <option value="warning">Warning</option>
+                <option value="maintenance">Maintenance</option>
+              </select>
+              <select id="alertSort" class="filter-select">
+                <option value="newest">Newest First</option>
+                <option value="oldest">Oldest First</option>
+                <option value="severity">Severity</option>
+              </select>
+              <button class="btn" onclick="resetAlertFilters()">
+                <i class="fas fa-redo"></i> Reset
+              </button>
+            </div>
+          </div>
+
+          <div id="allAlertsList" class="alerts-grid">
+            <!-- Alerts will be loaded here -->
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="js/api-integration.js"></script>
+    <script src="js/data.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/i18n.js"></script>
+    <script src="js/voice-assistant.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/admin.js"></script>
+  </body>
+</html>

@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Team Battles - Smart E-Waste Bin System</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <style>
+      .teams-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+        gap: 2rem;
+        margin-bottom: 3rem;
+      }
+
+      .team-card {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        padding: 2rem;
+        border-radius: 12px;
+        color: white;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .team-card.joined {
+        border: 3px solid #4ade80;
+      }
+
+      .team-icon {
+        font-size: 3rem;
+        margin-bottom: 1rem;
+      }
+
+      .team-name {
+        font-size: 1.3rem;
+        font-weight: bold;
+        margin-bottom: 0.5rem;
+      }
+
+      .team-stats {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1rem;
+        margin: 1.5rem 0;
+        font-size: 0.95rem;
+      }
+
+      .stat {
+        text-align: center;
+        padding: 0.75rem;
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 6px;
+      }
+
+      .stat-value {
+        font-weight: bold;
+        font-size: 1.2rem;
+      }
+
+      .stat-label {
+        opacity: 0.9;
+        font-size: 0.85rem;
+      }
+
+      .team-btn {
+        width: 100%;
+        padding: 0.75rem;
+        background: white;
+        color: #667eea;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        font-weight: bold;
+        transition: all 0.3s ease;
+      }
+
+      .team-btn:hover {
+        transform: scale(1.05);
+      }
+
+      .team-btn.leave {
+        background: #ff6b6b;
+        color: white;
+      }
+
+      .challenges-section {
+        background: var(--card-bg);
+        padding: 2rem;
+        border-radius: 12px;
+        margin-top: 3rem;
+      }
+
+      .challenge-item {
+        padding: 1.5rem;
+        background: var(--bg);
+        border-radius: 8px;
+        margin-bottom: 1rem;
+        border-left: 4px solid var(--primary-color);
+      }
+
+      .challenge-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 1rem;
+      }
+
+      .challenge-title {
+        font-weight: bold;
+        font-size: 1.1rem;
+      }
+
+      .challenge-reward {
+        background: var(--primary-color);
+        color: white;
+        padding: 0.5rem 1rem;
+        border-radius: 20px;
+        font-size: 0.9rem;
+      }
+
+      .progress-bar {
+        width: 100%;
+        height: 8px;
+        background: var(--border-color);
+        border-radius: 4px;
+        overflow: hidden;
+        margin: 1rem 0;
+      }
+
+      .progress-fill {
+        height: 100%;
+        background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+        transition: width 0.3s ease;
+      }
+
+      .leaderboard {
+        margin-top: 2rem;
+      }
+
+      .rank-row {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        padding: 1rem;
+        background: var(--bg);
+        border-radius: 8px;
+        margin-bottom: 0.5rem;
+      }
+
+      .rank {
+        font-weight: bold;
+        min-width: 40px;
+        text-align: center;
+      }
+
+      .rank-1 {
+        color: #ffd700;
+      }
+      .rank-2 {
+        color: #c0c0c0;
+      }
+      .rank-3 {
+        color: #cd7f32;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Navigation -->
+    <nav class="navbar">
+      <div class="container nav-container">
+        <div class="logo">
+          <i class="fas fa-recycle"></i>
+          <span>EcoWaste</span>
+        </div>
+        <ul class="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="team-battles.html" class="active">Team Battles</a></li>
+          <li><a href="community.html">Community</a></li>
+        </ul>
+        <div class="nav-actions">
+          <button class="theme-toggle" id="themeToggle">
+            <i class="fas fa-moon"></i>
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container" style="padding: 2rem 0">
+      <h1 style="margin-bottom: 1rem">⚔️ Team Battles</h1>
+      <p style="color: var(--text-secondary); margin-bottom: 2rem">
+        Join a team, compete with others, and lead your organization to victory!
+      </p>
+
+      <!-- Teams Grid -->
+      <div class="teams-grid" id="teamsGrid"></div>
+
+      <!-- Challenges Section -->
+      <div class="challenges-section">
+        <h2 style="margin-bottom: 2rem">🎯 Active Challenges</h2>
+        <div id="challengesList"></div>
+      </div>
+
+      <!-- Team Leaderboard -->
+      <div class="challenges-section" style="margin-top: 2rem">
+        <h2 style="margin-bottom: 2rem">🏆 Team Leaderboard</h2>
+        <div id="leaderboard"></div>
+      </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/team-battles.js"></script>
+    <script src="js/i18n.js"></script>
+    <script>
+      function renderTeams() {
+        const teams = teamBattles.getAllTeams();
+        const container = document.getElementById("teamsGrid");
+
+        container.innerHTML = teams
+          .map(
+            (team) => `
+                <div class="team-card ${team.joined ? "joined" : ""}">
+                    <div class="team-icon">${team.icon}</div>
+                    <div class="team-name">${team.name}</div>
+                    <div class="team-stats">
+                        <div class="stat">
+                            <div class="stat-value">${team.members}</div>
+                            <div class="stat-label">Members</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-value">#${team.rank}</div>
+                            <div class="stat-label">Rank</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-value">${team.items}</div>
+                            <div class="stat-label">Items</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-value">${team.co2}T</div>
+                            <div class="stat-label">CO₂</div>
+                        </div>
+                    </div>
+                    <button class="team-btn ${team.joined ? "leave" : ""}" 
+                            onclick="toggleTeam('${team.id}', ${team.joined})">
+                        ${team.joined ? "Leave Team" : "Join Team"}
+                    </button>
+                </div>
+            `,
+          )
+          .join("");
+      }
+
+      function renderChallenges() {
+        const challenges = teamBattles.getTeamChallenges();
+        const container = document.getElementById("challengesList");
+
+        container.innerHTML = challenges
+          .map((challenge) => {
+            const progress = teamBattles.getChallengeProgress(challenge.id);
+            const targetKey = challenge.targetItems
+              ? "targetItems"
+              : challenge.targetCO2
+                ? "targetCO2"
+                : "targetMembers";
+            const currentKey = challenge.targetItems
+              ? "currentItems"
+              : challenge.targetCO2
+                ? "currentCO2"
+                : "currentMembers";
+
+            return `
+                    <div class="challenge-item">
+                        <div class="challenge-header">
+                            <div class="challenge-title">${challenge.name}</div>
+                            <div class="challenge-reward">${challenge.reward}</div>
+                        </div>
+                        <p style="color: var(--text-secondary); margin-bottom: 1rem;">${challenge.description}</p>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: ${progress}%"></div>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; font-size: 0.9rem;">
+                            <span>${challenge[currentKey]} / ${challenge[targetKey]}</span>
+                            <span>${progress}% Complete</span>
+                        </div>
+                    </div>
+                `;
+          })
+          .join("");
+      }
+
+      function renderLeaderboard() {
+        const leaderboard = teamBattles.getTeamLeaderboard();
+        const container = document.getElementById("leaderboard");
+
+        container.innerHTML = leaderboard
+          .map(
+            (team, index) => `
+                <div class="rank-row">
+                    <div class="rank rank-${team.rank}">#${team.rank}</div>
+                    <div style="font-size: 2rem;">${team.icon}</div>
+                    <div style="flex: 1;">
+                        <div style="font-weight: bold;">${team.name}</div>
+                        <div style="font-size: 0.9rem; color: var(--text-secondary);">
+                            ${team.members} members • ${team.items} items • ${team.co2}T CO₂
+                        </div>
+                    </div>
+                    <div style="text-align: right; font-weight: bold; font-size: 1.2rem;">
+                        ${team.score.toLocaleString()} pts
+                    </div>
+                </div>
+            `,
+          )
+          .join("");
+      }
+
+      function toggleTeam(teamId, isJoined) {
+        if (isJoined) {
+          teamBattles.leaveTeam();
+        } else {
+          teamBattles.joinTeam(teamId);
+        }
+        renderTeams();
+      }
+
+      // Initial render
+      renderTeams();
+      renderChallenges();
+      renderLeaderboard();
+
+      // Theme toggle
+      document
+        .getElementById("themeToggle")
+        .addEventListener("click", function () {
+          document.body.classList.toggle("dark-mode");
+          localStorage.setItem(
+            "theme",
+            document.body.classList.contains("dark-mode") ? "dark" : "light",
+          );
+        });
+
+      if (localStorage.getItem("theme") === "dark") {
+        document.body.classList.add("dark-mode");
+      }
+    </script>
+  </body>
+</html>

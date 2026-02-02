@@ -1,0 +1,474 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Smart E-Waste Bin System - Recycle Smart, Live Green</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+  </head>
+  <body>
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+      <div class="container nav-container">
+        <div class="logo">
+          <i class="fas fa-recycle"></i>
+          <span>EcoWaste</span>
+        </div>
+        <ul class="nav-links" id="navLinks">
+          <li><a href="index.html" class="active">Home</a></li>
+          <li><a href="bin-finder.html">Find Bins</a></li>
+          <li><a href="scan.html">Scan Waste</a></li>
+          <li><a href="profile.html">My Profile</a></li>
+          <li><a href="achievements.html">Achievements</a></li>
+          <li><a href="analytics.html">Analytics</a></li>
+          <li><a href="community.html">Community</a></li>
+          <li><a href="team-battles.html">Team Battles</a></li>
+          <li><a href="admin.html">Admin</a></li>
+        </ul>
+        <div class="nav-actions">
+          <button
+            class="theme-toggle"
+            id="themeToggle"
+            aria-label="Toggle dark mode"
+          >
+            <i class="fas fa-moon"></i>
+          </button>
+          <button
+            class="btn-profile"
+            onclick="location.href = 'profile.html'"
+            aria-label="Open profile"
+          >
+            <i class="fas fa-user"></i>
+            <span id="userName">Guest</span>
+          </button>
+          <button
+            class="btn-hamburger"
+            id="hamburger"
+            aria-label="Toggle navigation"
+          >
+            <i class="fas fa-bars"></i>
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="hero-overlay"></div>
+      <div class="container hero-content">
+        <div class="hero-text">
+          <h1 class="hero-title">
+            Smart E-Waste Recycling<br /><span class="highlight"
+              >Made Easy</span
+            >
+          </h1>
+          <p class="hero-subtitle">
+            Find nearby bins, recycle your electronics, and earn rewards while
+            saving the planet
+          </p>
+          <div class="hero-buttons">
+            <button
+              class="btn btn-primary"
+              onclick="location.href = 'bin-finder.html'"
+            >
+              <i class="fas fa-map-marker-alt"></i>
+              Find Nearest Bin
+            </button>
+            <button
+              class="btn btn-secondary"
+              onclick="location.href = 'scan.html'"
+            >
+              <i class="fas fa-camera"></i>
+              Scan E-Waste
+            </button>
+          </div>
+          <div class="hero-stats">
+            <div class="stat">
+              <div class="stat-number" data-count="15847">15,847</div>
+              <div class="stat-label">Items Recycled</div>
+            </div>
+            <div class="stat">
+              <div class="stat-number" data-count="3245">3,245</div>
+              <div class="stat-label">Active Users</div>
+            </div>
+            <div class="stat">
+              <div class="stat-number">42.3T</div>
+              <div class="stat-label">CO₂ Saved</div>
+            </div>
+          </div>
+        </div>
+        <div class="hero-image">
+          <div class="floating-card card-1">
+            <i class="fas fa-mobile-alt"></i>
+            <span>Phones</span>
+          </div>
+          <div class="floating-card card-2">
+            <i class="fas fa-laptop"></i>
+            <span>Laptops</span>
+          </div>
+          <div class="floating-card card-3">
+            <i class="fas fa-battery-full"></i>
+            <span>Batteries</span>
+          </div>
+          <div class="hero-bin">
+            <i class="fas fa-recycle"></i>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="how-it-works">
+      <div class="container">
+        <h2 class="section-title">How It Works</h2>
+        <p class="section-subtitle">Recycling e-waste in just 3 simple steps</p>
+        <div class="steps">
+          <div class="step">
+            <div class="step-number">1</div>
+            <div class="step-icon">
+              <i class="fas fa-search-location"></i>
+            </div>
+            <h3>Find a Bin</h3>
+            <p>
+              Select your e-waste type and discover the nearest smart bin that
+              accepts it
+            </p>
+          </div>
+          <div class="step">
+            <div class="step-number">2</div>
+            <div class="step-icon">
+              <i class="fas fa-qrcode"></i>
+            </div>
+            <h3>Scan & Deposit</h3>
+            <p>
+              Scan the QR code, place your item in the bin, and let our AI
+              detect and value it
+            </p>
+          </div>
+          <div class="step">
+            <div class="step-number">3</div>
+            <div class="step-icon">
+              <i class="fas fa-gift"></i>
+            </div>
+            <h3>Earn Rewards</h3>
+            <p>
+              Receive points, track your environmental impact, and redeem
+              exciting rewards
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Accepted Items -->
+    <section class="accepted-items">
+      <div class="container">
+        <h2 class="section-title">What We Accept</h2>
+        <p class="section-subtitle">Common e-waste items you can recycle</p>
+        <div class="items-grid">
+          <div class="item-card">
+            <i class="fas fa-mobile-alt"></i>
+            <h4>Mobile Phones</h4>
+            <p>Old smartphones, feature phones</p>
+          </div>
+          <div class="item-card">
+            <i class="fas fa-laptop"></i>
+            <h4>Laptops</h4>
+            <p>Notebooks, ultrabooks, tablets</p>
+          </div>
+          <div class="item-card">
+            <i class="fas fa-battery-full"></i>
+            <h4>Batteries</h4>
+            <p>Lithium-ion, AA, AAA batteries</p>
+          </div>
+          <div class="item-card">
+            <i class="fas fa-plug"></i>
+            <h4>Chargers</h4>
+            <p>Phone, laptop chargers & adapters</p>
+          </div>
+          <div class="item-card">
+            <i class="fas fa-ethernet"></i>
+            <h4>Cables</h4>
+            <p>USB, HDMI, power cables</p>
+          </div>
+          <div class="item-card">
+            <i class="fas fa-headphones"></i>
+            <h4>Earphones</h4>
+            <p>Wired & wireless earphones</p>
+          </div>
+          <div class="item-card">
+            <i class="fas fa-keyboard"></i>
+            <h4>Peripherals</h4>
+            <p>Keyboard, mouse, webcams</p>
+          </div>
+          <div class="item-card">
+            <i class="fas fa-tv"></i>
+            <h4>Monitors</h4>
+            <p>LCD, LED displays</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section class="features">
+      <div class="container">
+        <h2 class="section-title">Why Choose EcoWaste</h2>
+        <div class="features-grid">
+          <div class="feature">
+            <div class="feature-icon">
+              <i class="fas fa-brain"></i>
+            </div>
+            <h3>AI-Powered Detection</h3>
+            <p>
+              Advanced AI accurately identifies and values your e-waste in
+              seconds
+            </p>
+          </div>
+          <div class="feature">
+            <div class="feature-icon">
+              <i class="fas fa-map-marked-alt"></i>
+            </div>
+            <h3>Location-Based</h3>
+            <p>
+              Find the nearest available bins based on your location and waste
+              type
+            </p>
+          </div>
+          <div class="feature">
+            <div class="feature-icon">
+              <i class="fas fa-coins"></i>
+            </div>
+            <h3>Earn Rewards</h3>
+            <p>
+              Get points for every item recycled and redeem them for exciting
+              rewards
+            </p>
+          </div>
+          <div class="feature">
+            <div class="feature-icon">
+              <i class="fas fa-leaf"></i>
+            </div>
+            <h3>Track Impact</h3>
+            <p>
+              See your real-time environmental impact - CO₂ saved and resources
+              conserved
+            </p>
+          </div>
+          <div class="feature">
+            <div class="feature-icon">
+              <i class="fas fa-shield-alt"></i>
+            </div>
+            <h3>Secure & Transparent</h3>
+            <p>
+              Complete transparency in detection process with secure data
+              handling
+            </p>
+          </div>
+          <div class="feature">
+            <div class="feature-icon">
+              <i class="fas fa-trophy"></i>
+            </div>
+            <h3>Gamification</h3>
+            <p>
+              Earn badges, complete challenges, and compete on the leaderboard
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Call to Action -->
+    <section class="cta">
+      <div class="container">
+        <div class="cta-content">
+          <h2>Ready to Make a Difference?</h2>
+          <p>
+            Join thousands of users who are recycling responsibly and earning
+            rewards
+          </p>
+          <button
+            class="btn btn-primary btn-large"
+            onclick="showAuthModal('signup')"
+          >
+            Get Started Now
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-content">
+          <div class="footer-section">
+            <h3><i class="fas fa-recycle"></i> EcoWaste</h3>
+            <p>
+              Making e-waste recycling easy, transparent, and rewarding for
+              everyone.
+            </p>
+            <div class="social-links">
+              <a href="#"><i class="fab fa-facebook"></i></a>
+              <a href="#"><i class="fab fa-twitter"></i></a>
+              <a href="#"><i class="fab fa-instagram"></i></a>
+              <a href="#"><i class="fab fa-linkedin"></i></a>
+            </div>
+          </div>
+          <div class="footer-section">
+            <h4>Quick Links</h4>
+            <ul>
+              <li><a href="bin-finder.html">Find Bins</a></li>
+              <li><a href="scan.html">Scan Waste</a></li>
+              <li><a href="profile.html">My Profile</a></li>
+              <li><a href="#">About Us</a></li>
+            </ul>
+          </div>
+          <div class="footer-section">
+            <h4>Support</h4>
+            <ul>
+              <li><a href="#">Help Center</a></li>
+              <li><a href="#">Recycling Guide</a></li>
+              <li><a href="#">Contact Us</a></li>
+              <li><a href="#">FAQs</a></li>
+            </ul>
+          </div>
+          <div class="footer-section">
+            <h4>Legal</h4>
+            <ul>
+              <li><a href="#">Privacy Policy</a></li>
+              <li><a href="#">Terms of Service</a></li>
+              <li><a href="#">Cookie Policy</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>
+            &copy; 2026 EcoWaste. All rights reserved. Built with ♻️ for a
+            sustainable future.
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Auth Modal -->
+    <div class="modal" id="authModal">
+      <div class="modal-content">
+        <button class="modal-close" onclick="closeAuthModal()">
+          <i class="fas fa-times"></i>
+        </button>
+        <div class="auth-container">
+          <div class="auth-tabs">
+            <button
+              class="auth-tab active"
+              id="loginTab"
+              onclick="switchAuthTab('login')"
+            >
+              Login
+            </button>
+            <button
+              class="auth-tab"
+              id="signupTab"
+              onclick="switchAuthTab('signup')"
+            >
+              Sign Up
+            </button>
+          </div>
+
+          <!-- Login Form -->
+          <form class="auth-form" id="loginForm">
+            <h2>Welcome Back!</h2>
+            <p>Login to continue recycling</p>
+            <div class="form-group">
+              <label><i class="fas fa-envelope"></i> Email</label>
+              <input
+                type="email"
+                id="loginEmail"
+                placeholder="your@email.com"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <label><i class="fas fa-lock"></i> Password</label>
+              <input
+                type="password"
+                id="loginPassword"
+                placeholder="Enter password"
+                required
+              />
+            </div>
+            <button type="submit" class="btn btn-primary btn-block">
+              Login
+            </button>
+            <p class="form-footer">
+              New to EcoWaste?
+              <a href="#" onclick="switchAuthTab('signup')"
+                >Create an account</a
+              >
+            </p>
+          </form>
+
+          <!-- Signup Form -->
+          <form class="auth-form hidden" id="signupForm">
+            <h2>Join EcoWaste</h2>
+            <p>Start your recycling journey today</p>
+            <div class="form-group">
+              <label><i class="fas fa-user"></i> Full Name</label>
+              <input
+                type="text"
+                id="signupName"
+                placeholder="John Doe"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <label><i class="fas fa-envelope"></i> Email</label>
+              <input
+                type="email"
+                id="signupEmail"
+                placeholder="your@email.com"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <label><i class="fas fa-lock"></i> Password</label>
+              <input
+                type="password"
+                id="signupPassword"
+                placeholder="Create password"
+                required
+              />
+            </div>
+            <button type="submit" class="btn btn-primary btn-block">
+              Create Account
+            </button>
+            <p class="form-footer">
+              Already have an account?
+              <a href="#" onclick="switchAuthTab('login')">Login</a>
+            </p>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <script src="js/api-integration.js"></script>
+    <script src="js/i18n.js"></script>
+    <script src="js/voice-assistant.js"></script>
+    <script src="js/achievements.js"></script>
+    <script src="js/advanced-search.js"></script>
+    <script src="js/analytics.js"></script>
+    <script src="js/social-system.js"></script>
+    <script src="js/team-battles.js"></script>
+    <script src="js/blockchain.js"></script>
+    <script src="js/partnerships.js"></script>
+    <script src="js/advanced-map.js"></script>
+    <script src="js/ar-features.js"></script>
+    <script src="js/ai-recommendations.js"></script>
+    <script src="js/notifications.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/main.js"></script>
+  </body>
+</html>

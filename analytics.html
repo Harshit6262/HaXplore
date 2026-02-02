@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Analytics Dashboard - Smart E-Waste Bin System</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+      .analytics-header {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 2rem;
+        margin-bottom: 3rem;
+      }
+
+      .metric-card {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        padding: 2rem;
+        border-radius: 12px;
+        color: white;
+        text-align: center;
+      }
+
+      .metric-value {
+        font-size: 2.5rem;
+        font-weight: bold;
+        margin-bottom: 0.5rem;
+      }
+
+      .metric-label {
+        font-size: 0.95rem;
+        opacity: 0.9;
+      }
+
+      .chart-container {
+        background: var(--card-bg);
+        padding: 2rem;
+        border-radius: 12px;
+        margin-bottom: 2rem;
+        position: relative;
+        height: 400px;
+      }
+
+      .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 2rem;
+        margin-top: 3rem;
+      }
+
+      .export-buttons {
+        display: flex;
+        gap: 1rem;
+        margin-bottom: 2rem;
+      }
+
+      .export-buttons button {
+        padding: 0.75rem 1.5rem;
+        background: var(--primary-color);
+        color: white;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+      }
+
+      .export-buttons button:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Navigation -->
+    <nav class="navbar">
+      <div class="container nav-container">
+        <div class="logo">
+          <i class="fas fa-recycle"></i>
+          <span>EcoWaste</span>
+        </div>
+        <ul class="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="analytics.html" class="active">Analytics</a></li>
+          <li><a href="community.html">Community</a></li>
+        </ul>
+        <div class="nav-actions">
+          <button class="theme-toggle" id="themeToggle">
+            <i class="fas fa-moon"></i>
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container" style="padding: 2rem 0">
+      <h1 style="margin-bottom: 1rem">📊 Analytics Dashboard</h1>
+
+      <!-- Key Metrics -->
+      <div class="analytics-header">
+        <div class="metric-card">
+          <div class="metric-value" id="metricItems">0</div>
+          <div class="metric-label">Total Items Recycled</div>
+        </div>
+        <div
+          class="metric-card"
+          style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%)"
+        >
+          <div class="metric-value" id="metricCO2">0</div>
+          <div class="metric-label">CO₂ Saved (Tonnes)</div>
+        </div>
+        <div
+          class="metric-card"
+          style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%)"
+        >
+          <div class="metric-value" id="metricValue">₹0</div>
+          <div class="metric-label">Total Value</div>
+        </div>
+        <div
+          class="metric-card"
+          style="background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%)"
+        >
+          <div class="metric-value" id="metricPoints">0</div>
+          <div class="metric-label">Points Earned</div>
+        </div>
+      </div>
+
+      <!-- Export Options -->
+      <div class="export-buttons">
+        <button onclick="exportData('csv')">
+          <i class="fas fa-file-csv"></i> Export CSV
+        </button>
+        <button onclick="exportData('pdf')">
+          <i class="fas fa-file-pdf"></i> Export PDF
+        </button>
+      </div>
+
+      <!-- Charts -->
+      <div class="chart-container">
+        <canvas id="trendChart"></canvas>
+      </div>
+
+      <div class="chart-container">
+        <canvas id="wasteChart"></canvas>
+      </div>
+
+      <!-- Additional Stats -->
+      <div class="stats-grid">
+        <div
+          style="background: var(--card-bg); padding: 2rem; border-radius: 12px"
+        >
+          <h3>🌍 Environmental Impact</h3>
+          <p id="carEquivalent" style="margin-top: 1rem; font-size: 1.2rem">
+            Car trips prevented: 0
+          </p>
+          <p id="treeEquivalent" style="margin-top: 0.5rem; font-size: 1.2rem">
+            Trees saved: 0
+          </p>
+        </div>
+
+        <div
+          style="background: var(--card-bg); padding: 2rem; border-radius: 12px"
+        >
+          <h3>📈 Monthly Performance</h3>
+          <p id="monthlyItems" style="margin-top: 1rem; font-size: 1.2rem">
+            Items this month: 0
+          </p>
+          <p id="monthlyGrowth" style="margin-top: 0.5rem; font-size: 1.2rem">
+            Growth: +0%
+          </p>
+        </div>
+
+        <div
+          style="background: var(--card-bg); padding: 2rem; border-radius: 12px"
+        >
+          <h3>👥 Community Stats</h3>
+          <p id="communityUsers" style="margin-top: 1rem; font-size: 1.2rem">
+            Active Users: 0
+          </p>
+          <p id="facilityCount" style="margin-top: 0.5rem; font-size: 1.2rem">
+            Active Facilities: 0
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/analytics.js"></script>
+    <script src="js/i18n.js"></script>
+    <script>
+      function updateDashboard() {
+        const stats = analyticsDashboard.getStatistics();
+        const dailyData = analyticsDashboard.getDailyData();
+        const wasteDistribution = analyticsDashboard.getWasteDistribution();
+
+        // Update metrics
+        document.getElementById("metricItems").textContent =
+          stats.totalItems.toLocaleString();
+        document.getElementById("metricCO2").textContent =
+          stats.totalCO2Saved.toFixed(1);
+        document.getElementById("metricValue").textContent =
+          "₹" + stats.totalValue.toLocaleString();
+        document.getElementById("metricPoints").textContent =
+          stats.totalPoints.toLocaleString();
+        document.getElementById("carEquivalent").textContent =
+          `Car trips prevented: ${stats.carEquivalent}`;
+        document.getElementById("treeEquivalent").textContent =
+          `Trees saved: ${stats.treesEquivalent}`;
+        document.getElementById("monthlyItems").textContent =
+          "Items this month: 2847";
+        document.getElementById("monthlyGrowth").textContent = "Growth: +15%";
+        document.getElementById("communityUsers").textContent =
+          `Active Users: ${stats.totalUsers}`;
+        document.getElementById("facilityCount").textContent =
+          `Active Facilities: ${stats.activeFacilities}`;
+
+        // Trend Chart
+        const trendCtx = document.getElementById("trendChart").getContext("2d");
+        new Chart(trendCtx, {
+          type: "line",
+          data: {
+            labels: dailyData.map((d) => d.date),
+            datasets: [
+              {
+                label: "Items Recycled",
+                data: dailyData.map((d) => d.items),
+                borderColor: "#667eea",
+                backgroundColor: "rgba(102, 126, 234, 0.1)",
+                tension: 0.4,
+              },
+              {
+                label: "CO₂ Saved (tonnes)",
+                data: dailyData.map((d) => d.co2),
+                borderColor: "#f5576c",
+                backgroundColor: "rgba(245, 87, 108, 0.1)",
+                tension: 0.4,
+              },
+            ],
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: {
+                display: true,
+                labels: { color: getComputedStyle(document.body).color },
+              },
+            },
+            scales: {
+              y: {
+                grid: { color: "rgba(0,0,0,0.1)" },
+              },
+            },
+          },
+        });
+
+        // Waste Distribution Chart
+        const wasteCtx = document.getElementById("wasteChart").getContext("2d");
+        new Chart(wasteCtx, {
+          type: "doughnut",
+          data: {
+            labels: Object.keys(wasteDistribution),
+            datasets: [
+              {
+                data: Object.values(wasteDistribution),
+                backgroundColor: [
+                  "#ff6b6b",
+                  "#4ecdc4",
+                  "#45b7d1",
+                  "#96ceb4",
+                  "#ffeaa7",
+                ],
+              },
+            ],
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: {
+                position: "right",
+              },
+            },
+          },
+        });
+      }
+
+      function exportData(format) {
+        if (format === "csv") {
+          analyticsDashboard.exportToCSV();
+        } else if (format === "pdf") {
+          analyticsDashboard.exportToPDF();
+        }
+      }
+
+      updateDashboard();
+
+      // Theme toggle
+      document
+        .getElementById("themeToggle")
+        .addEventListener("click", function () {
+          document.body.classList.toggle("dark-mode");
+          localStorage.setItem(
+            "theme",
+            document.body.classList.contains("dark-mode") ? "dark" : "light",
+          );
+        });
+
+      if (localStorage.getItem("theme") === "dark") {
+        document.body.classList.add("dark-mode");
+      }
+    </script>
+  </body>
+</html>

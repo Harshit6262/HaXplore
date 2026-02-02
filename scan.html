@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Scan E-Waste - EcoWaste</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/scan.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+  </head>
+  <body>
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+      <div class="container nav-container">
+        <div class="logo">
+          <i class="fas fa-recycle"></i>
+          <span>EcoWaste</span>
+        </div>
+        <ul class="nav-links" id="navLinks">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="bin-finder.html">Find Bins</a></li>
+          <li><a href="scan.html" class="active">Scan Waste</a></li>
+          <li><a href="profile.html">My Profile</a></li>
+          <li><a href="admin.html">Admin</a></li>
+        </ul>
+        <div class="nav-actions">
+          <button
+            class="theme-toggle"
+            id="themeToggle"
+            aria-label="Toggle dark mode"
+          >
+            <i class="fas fa-moon"></i>
+          </button>
+          <button
+            class="btn-profile"
+            onclick="location.href = 'profile.html'"
+            aria-label="Open profile"
+          >
+            <i class="fas fa-user"></i>
+            <span id="userName">Guest</span>
+          </button>
+          <button
+            class="btn-hamburger"
+            id="hamburger"
+            aria-label="Toggle navigation"
+          >
+            <i class="fas fa-bars"></i>
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="scan-container">
+      <div class="scan-content">
+        <div class="scan-stepper" id="scanStepper">
+          <div class="stepper-item active" data-step="1">
+            <span>1</span>
+            <p>Upload</p>
+          </div>
+          <div class="stepper-item" data-step="2">
+            <span>2</span>
+            <p>Analyze</p>
+          </div>
+          <div class="stepper-item" data-step="3">
+            <span>3</span>
+            <p>Result</p>
+          </div>
+          <div class="stepper-item" data-step="4">
+            <span>4</span>
+            <p>Confirm</p>
+          </div>
+        </div>
+        <!-- Step 1: Upload/Camera -->
+        <div class="scan-step active" id="step1">
+          <div class="step-header">
+            <h2><i class="fas fa-camera"></i> Scan Your E-Waste</h2>
+            <p>Take a photo or upload an image of your e-waste item</p>
+          </div>
+
+          <div class="upload-area" id="uploadArea">
+            <div class="upload-placeholder">
+              <i class="fas fa-cloud-upload-alt"></i>
+              <h3>Upload or Capture Image</h3>
+              <p>Drag and drop an image here, or click to browse</p>
+              <div class="upload-actions">
+                <input type="file" id="fileInput" accept="image/*" hidden />
+                <button
+                  class="btn btn-primary"
+                  onclick="document.getElementById('fileInput').click()"
+                >
+                  <i class="fas fa-folder-open"></i>
+                  Browse Files
+                </button>
+                <button class="btn btn-secondary" id="captureBtn">
+                  <i class="fas fa-camera"></i>
+                  Use Camera
+                </button>
+              </div>
+            </div>
+            <div class="upload-preview hidden" id="uploadPreview">
+              <img id="previewImage" alt="Preview" />
+              <div class="preview-actions">
+                <button
+                  class="btn btn-outline btn-small"
+                  onclick="resetUpload()"
+                >
+                  <i class="fas fa-redo"></i>
+                  Retake
+                </button>
+                <button class="btn btn-primary" onclick="startScanning()">
+                  <i class="fas fa-search"></i>
+                  Analyze Item
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="upload-tips">
+            <h4><i class="fas fa-lightbulb"></i> Tips for Better Detection</h4>
+            <ul>
+              <li>Place item on a plain background</li>
+              <li>Ensure good lighting</li>
+              <li>Capture the entire item in frame</li>
+              <li>Avoid blurry images</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Step 2: Scanning Animation -->
+        <div class="scan-step" id="step2">
+          <div class="scanning-animation">
+            <div class="scan-circle">
+              <div class="scan-inner">
+                <i class="fas fa-recycle"></i>
+              </div>
+              <div class="scan-ring"></div>
+              <div class="scan-ring" style="animation-delay: 0.5s"></div>
+              <div class="scan-ring" style="animation-delay: 1s"></div>
+            </div>
+            <h3>Analyzing Your E-Waste...</h3>
+            <p id="scanningStatus">Detecting item type...</p>
+            <div class="progress-bar">
+              <div class="progress-fill" id="progressFill"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 3: Results -->
+        <div class="scan-step" id="step3">
+          <div class="result-container" id="resultContainer">
+            <!-- Results will be inserted here -->
+          </div>
+        </div>
+
+        <!-- Step 4: Confirmation -->
+        <div class="scan-step" id="step4">
+          <div class="confirmation-container">
+            <div class="success-animation">
+              <div class="success-checkmark">
+                <i class="fas fa-check"></i>
+              </div>
+            </div>
+            <h2>Recycling Complete!</h2>
+            <p>Your item has been successfully recycled</p>
+
+            <div class="confirmation-details" id="confirmationDetails">
+              <!-- Details will be inserted here -->
+            </div>
+
+            <div class="confirmation-actions">
+              <button
+                class="btn btn-primary"
+                onclick="location.href = 'profile.html'"
+              >
+                <i class="fas fa-user"></i>
+                View Profile
+              </button>
+              <button class="btn btn-secondary" onclick="resetScan()">
+                <i class="fas fa-recycle"></i>
+                Scan Another Item
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Side Panel -->
+      <aside class="scan-sidebar">
+        <div class="sidebar-card">
+          <h3><i class="fas fa-info-circle"></i> How It Works</h3>
+          <div class="info-steps">
+            <div class="info-step">
+              <div class="info-step-number">1</div>
+              <div class="info-step-content">
+                <h4>Capture Image</h4>
+                <p>Take a clear photo of your e-waste</p>
+              </div>
+            </div>
+            <div class="info-step">
+              <div class="info-step-number">2</div>
+              <div class="info-step-content">
+                <h4>AI Analysis</h4>
+                <p>Our AI identifies the item and estimates value</p>
+              </div>
+            </div>
+            <div class="info-step">
+              <div class="info-step-number">3</div>
+              <div class="info-step-content">
+                <h4>Confirm & Recycle</h4>
+                <p>Verify details and complete recycling</p>
+              </div>
+            </div>
+            <div class="info-step">
+              <div class="info-step-number">4</div>
+              <div class="info-step-content">
+                <h4>Earn Rewards</h4>
+                <p>Get points and track your impact</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="sidebar-card">
+          <h3><i class="fas fa-star"></i> Your Stats</h3>
+          <div class="user-stats">
+            <div class="stat-item">
+              <i class="fas fa-coins"></i>
+              <div>
+                <div class="stat-value" id="userPoints">0</div>
+                <div class="stat-label">Points</div>
+              </div>
+            </div>
+            <div class="stat-item">
+              <i class="fas fa-recycle"></i>
+              <div>
+                <div class="stat-value" id="userItems">0</div>
+                <div class="stat-label">Items Recycled</div>
+              </div>
+            </div>
+            <div class="stat-item">
+              <i class="fas fa-leaf"></i>
+              <div>
+                <div class="stat-value" id="userCO2">0</div>
+                <div class="stat-label">kg CO₂ Saved</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="sidebar-card">
+          <h3><i class="fas fa-trophy"></i> Recent Achievements</h3>
+          <div id="recentAchievements">
+            <p class="text-secondary">No achievements yet. Start recycling!</p>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <!-- Camera Modal -->
+    <div class="modal" id="cameraModal">
+      <div class="modal-content modal-large">
+        <button class="modal-close" onclick="closeCameraModal()">
+          <i class="fas fa-times"></i>
+        </button>
+        <div class="camera-container">
+          <h3><i class="fas fa-camera"></i> Capture Image</h3>
+          <video id="cameraStream" autoplay playsinline></video>
+          <canvas id="cameraCanvas" hidden></canvas>
+          <div class="camera-actions">
+            <button class="btn btn-primary" onclick="capturePhoto()">
+              <i class="fas fa-camera"></i>
+              Take Photo
+            </button>
+            <button class="btn btn-outline" onclick="closeCameraModal()">
+              Cancel
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="js/api-integration.js"></script>
+    <script src="js/data.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/i18n.js"></script>
+    <script src="js/voice-assistant.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/scan.js"></script>
+  </body>
+</html>
